@@ -289,6 +289,33 @@ html,body{background:#e8d9b8}
  .empty-end-frame{width:90%;height:70%}
 }
 
+
+/* Give the photo/video sequences the full width of their paper spread */
+.page .layout:has(> .media-grid){
+ display:flex;flex-direction:column;justify-content:center;gap:12px;
+}
+.page .layout:has(> .media-grid)>.copy{
+ display:grid;grid-template-columns:minmax(230px,.82fr) minmax(0,1.18fr);
+ grid-template-rows:auto auto;column-gap:28px;align-items:center;
+}
+.page .layout:has(> .media-grid)>.copy .eyebrow{grid-column:1;grid-row:1;margin:0}
+.page .layout:has(> .media-grid)>.copy h2{grid-column:1;grid-row:2;font-size:clamp(34px,4vw,55px);margin:0}
+.page .layout:has(> .media-grid)>.copy .lead{grid-column:2;grid-row:1;margin:0;align-self:end}
+.page .layout:has(> .media-grid)>.copy .small-copy{grid-column:2;grid-row:2;margin:0;align-self:start}
+.page .layout:has(> .media-grid)>.copy .stamp,
+.page .layout:has(> .media-grid)>.copy .scrap-note{position:absolute;right:1%;top:0;margin:0;font-size:11px}
+.page .layout:has(> .media-grid)>.media-grid{width:100%;height:55vh;flex:0 0 55vh}
+.page[aria-label="Les coatis"] .media-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));height:56vh;flex-basis:56vh}
+@media(max-width:760px){
+ .page .layout:has(> .media-grid){gap:8px}
+ .page .layout:has(> .media-grid)>.copy{display:block}
+ .page .layout:has(> .media-grid)>.copy h2{font-size:34px;margin-bottom:8px}
+ .page .layout:has(> .media-grid)>.copy .lead{font-size:12px;margin:0}
+ .page .layout:has(> .media-grid)>.copy .small-copy{display:none}
+ .page .layout:has(> .media-grid)>.media-grid{height:44vh;flex-basis:44vh}
+ .page[aria-label="Les coatis"] .media-grid{height:44vh;flex-basis:44vh}
+}
+
 </style>
 </head>
 <body>
