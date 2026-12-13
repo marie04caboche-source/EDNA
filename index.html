@@ -462,6 +462,39 @@ html,body{background:#e8d9b8}
  .page .rotate90 img{transform:rotate(90deg) scale(.7)!important}
 }
 
+
+/* Final cleanup: no image zoom/crop, no fake page separators */
+.page-inner:after{display:none!important}
+.page .photo img,.page .photo video{
+ animation:none!important;transform:none;
+ object-fit:contain!important;
+}
+.page .rotate90 img{
+ animation:none!important;transform:rotate(90deg) scale(.78)!important;
+}
+.page.is-active .rotate90 img{
+ animation:none!important;transform:rotate(90deg) scale(.78)!important;
+}
+.page[aria-label="Les coatis"] .media-card{animation-duration:16s!important}
+.page[aria-label="Les coatis"] .media-card:nth-child(1){animation-delay:0s!important}
+.page[aria-label="Les coatis"] .media-card:nth-child(2){animation-delay:4s!important}
+.page[aria-label="Les coatis"] .media-card:nth-child(3){animation-delay:8s!important}
+.page[aria-label="Les coatis"] .media-card:nth-child(4){animation-delay:12s!important}
+.page[aria-label="Les capybaras"] .media-card,
+.page[aria-label="Les petites rencontres"] .media-card{animation-duration:24s!important}
+.page[aria-label="Les capybaras"] .media-card:nth-child(1),
+.page[aria-label="Les petites rencontres"] .media-card:nth-child(1){animation-delay:0s!important}
+.page[aria-label="Les capybaras"] .media-card:nth-child(2),
+.page[aria-label="Les petites rencontres"] .media-card:nth-child(2){animation-delay:4s!important}
+.page[aria-label="Les capybaras"] .media-card:nth-child(3),
+.page[aria-label="Les petites rencontres"] .media-card:nth-child(3){animation-delay:8s!important}
+.page[aria-label="Les capybaras"] .media-card:nth-child(4),
+.page[aria-label="Les petites rencontres"] .media-card:nth-child(4){animation-delay:12s!important}
+.page[aria-label="Les capybaras"] .media-card:nth-child(5),
+.page[aria-label="Les petites rencontres"] .media-card:nth-child(5){animation-delay:16s!important}
+.page[aria-label="Les capybaras"] .media-card:nth-child(6),
+.page[aria-label="Les petites rencontres"] .media-card:nth-child(6){animation-delay:20s!important}
+
 </style>
 </head>
 <body>
