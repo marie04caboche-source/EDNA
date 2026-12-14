@@ -496,74 +496,110 @@ html,body{background:#e8d9b8}
 .page[aria-label="Les petites rencontres"] .media-card:nth-child(6){animation-delay:20s!important}
 
 
-/* ART DIRECTION V4 — let photos and videos lead, not instant-photo frames */
-.page .media-card,.page .tile,.page .frame,.page .whale-photo,.page .species-card{
- border:0!important;background:transparent!important;box-shadow:none!important;
+
+/* ART DIRECTION V5 — all media remain visible; animation enhances, never hides */
+.page .media-grid{
+ display:grid!important;position:relative!important;height:auto!important;min-height:0;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ grid-auto-rows:minmax(150px, min(27vh,245px));gap:22px!important;
+ align-content:center;overflow:visible!important;
 }
-.page .media-card:before,.page .tile:before,.page .frame:before,.page .species-card:before{display:none!important}
-.page .media-card{padding:0 0 25px!important;overflow:visible!important}
-.page .media-card .photo,.page .tile .photo{background:transparent!important;overflow:visible!important}
-.page .media-card .photo img,.page .media-card .photo video,.page .tile .photo img,.page .tile .photo video{
- object-fit:contain!important;background:transparent!important;filter:drop-shadow(0 15px 18px #3e35221c);
+.page .media-grid .media-card,
+.page .clip-grid .media-card{
+ position:relative!important;inset:auto!important;left:auto!important;top:auto!important;
+ width:auto!important;height:auto!important;min-width:0;min-height:0;
+ opacity:1!important;animation:none!important;
+ padding:0!important;margin:0!important;overflow:visible!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;transform:none!important;
 }
-.page .media-card .caption,.page .tile .caption{
- left:0!important;bottom:0!important;padding:5px 9px;background:#f3e8ce;color:#625b49;
- font-size:9px!important;transform:rotate(-1.5deg);box-shadow:0 4px 10px #493b2510;
+.page .media-grid .media-card:nth-child(odd),
+.page .media-grid .media-card:nth-child(even),
+.page .clip-grid .media-card:nth-child(odd),
+.page .clip-grid .media-card:nth-child(even){transform:none!important}
+.page .media-grid .photo,.page .clip-grid .photo{
+ width:100%;height:100%!important;min-height:0;position:relative!important;
+ overflow:visible!important;background:transparent!important;box-shadow:none!important;
 }
-.page .media-grid{position:relative;display:block!important;height:58vh!important;width:100%;overflow:visible}
-.page .media-grid .media-card{
- position:absolute;left:11%;top:0;width:78%;height:100%;padding:0 0 25px!important;
- opacity:0;animation:mediaFall 24s linear infinite!important;
+.page .media-grid .photo img,.page .media-grid .photo video,
+.page .clip-grid .photo img,.page .clip-grid .photo video{
+ position:relative!important;inset:auto!important;display:block;width:100%!important;height:100%!important;
+ object-fit:contain!important;background:transparent!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;filter:drop-shadow(0 10px 12px #40372220);
 }
-.page[aria-label="Les capybaras"] .media-card:nth-child(1),.page[aria-label="Les petites rencontres"] .media-card:nth-child(1){animation-delay:0s!important}
-.page[aria-label="Les capybaras"] .media-card:nth-child(2),.page[aria-label="Les petites rencontres"] .media-card:nth-child(2){animation-delay:4s!important}
-.page[aria-label="Les capybaras"] .media-card:nth-child(3),.page[aria-label="Les petites rencontres"] .media-card:nth-child(3){animation-delay:8s!important}
-.page[aria-label="Les capybaras"] .media-card:nth-child(4),.page[aria-label="Les petites rencontres"] .media-card:nth-child(4){animation-delay:12s!important}
-.page[aria-label="Les capybaras"] .media-card:nth-child(5),.page[aria-label="Les petites rencontres"] .media-card:nth-child(5){animation-delay:16s!important}
-.page[aria-label="Les capybaras"] .media-card:nth-child(6),.page[aria-label="Les petites rencontres"] .media-card:nth-child(6){animation-delay:20s!important}
-.page[aria-label="Les coatis"] .media-card{animation-duration:16s!important}
-.page[aria-label="Les coatis"] .media-card:nth-child(1){animation-delay:0s!important}
-.page[aria-label="Les coatis"] .media-card:nth-child(2){animation-delay:4s!important}
-.page[aria-label="Les coatis"] .media-card:nth-child(3){animation-delay:8s!important}
-.page[aria-label="Les coatis"] .media-card:nth-child(4){animation-delay:12s!important}
-@keyframes mediaFall{
- 0%{opacity:0;transform:translate(18px,-90px) rotate(3deg) scale(.94);z-index:1}
- 5%{opacity:1;transform:translate(0,0) rotate(-1deg) scale(1);z-index:4}
- 15%{opacity:1;transform:translate(0,0) rotate(-1deg) scale(1);z-index:4}
- 19%{opacity:0;transform:translate(-50px,38px) rotate(-3deg) scale(.97);z-index:1}
- 100%{opacity:0;transform:translate(-50px,38px) rotate(-3deg) scale(.97);z-index:1}
+.page .media-grid .photo:after,.page .clip-grid .photo:after{display:none!important}
+.page .media-grid .caption,.page .clip-grid .caption{
+ position:relative!important;left:auto!important;bottom:auto!important;display:block;
+ width:max-content;max-width:100%;margin:7px auto 0;padding:4px 8px;
+ background:#eee5d2;color:#69634f;font:8px 'DM Mono',monospace;letter-spacing:.07em;
+ box-shadow:none;transform:none!important;text-align:center;
 }
-.page[aria-label="Les singes"] .clip-grid{display:block!important;position:relative;height:58vh!important;width:100%}
-.page[aria-label="Les singes"] .clip-grid .media-card{
- position:absolute;left:11%;top:0;width:78%;height:100%;opacity:0;
- animation:mediaFall 20s linear infinite!important;padding:0 0 25px!important;
+.page .media-grid .media-card:nth-child(1){grid-column:span 2}
+.page[aria-label="Les coatis"] .media-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:minmax(190px,32vh)}
+.page[aria-label="Les petites rencontres"] .media-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:minmax(135px,23vh)}
+.page[aria-label="Les animaux du zoo"] .media-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:minmax(170px,29vh)}
+.page[aria-label="Les capybaras"] .media-grid .media-card:nth-child(1){grid-column:span 2}
+.page[aria-label="Les capybaras"] .media-grid .media-card:nth-child(2){grid-column:span 1}
+.page[aria-label="Les capybaras"] .media-grid .media-card:nth-child(6){grid-column:span 2}
+.page[aria-label="Les coatis"] .media-grid .media-card:nth-child(1){grid-column:span 2}
+.page[aria-label="Les singes"] .clip-grid{
+ display:grid!important;position:relative!important;height:auto!important;
+ grid-template-columns:repeat(6,minmax(0,1fr))!important;
+ grid-auto-rows:minmax(150px,25vh);gap:18px!important;overflow:visible!important;
 }
-.page[aria-label="Les singes"] .clip-grid .media-card:nth-child(1){animation-delay:0s!important}
-.page[aria-label="Les singes"] .clip-grid .media-card:nth-child(2){animation-delay:4s!important}
-.page[aria-label="Les singes"] .clip-grid .media-card:nth-child(3){animation-delay:8s!important}
-.page[aria-label="Les singes"] .clip-grid .media-card:nth-child(4){animation-delay:12s!important}
-.page[aria-label="Les singes"] .clip-grid .media-card:nth-child(5){animation-delay:16s!important}
-.page[aria-label="Les singes"] .clip-grid .media-card .photo{height:100%;overflow:visible!important}
-.page[aria-label="Les singes"] .clip-grid video{object-fit:contain!important;background:transparent!important}
-.page[aria-label="La faune en ville"] .triptych .tile,.page[aria-label="Les chiens"] .dog-strip .tile{background:transparent!important;padding:0 0 27px!important}
-.page[aria-label="La faune en ville"] .triptych .photo,.page[aria-label="Les chiens"] .dog-strip .photo{overflow:visible!important;background:transparent!important}
+.page[aria-label="Les singes"] .clip-grid .media-card{grid-column:span 2}
+.page[aria-label="Les singes"] .clip-grid .media-card:nth-child(4){grid-column:2/span 2}
+.page[aria-label="Les singes"] .clip-grid .media-card:nth-child(5){grid-column:4/span 2}
+.page[aria-label="Les singes"] .clip-grid .photo{height:100%!important}
+.page[aria-label="Les singes"] .clip-grid video{
+ object-fit:contain!important;width:100%!important;height:100%!important;
+}
+.page .media-grid .media-card,.page .clip-grid .media-card{
+ transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .55s ease;
+}
+.page.is-active .media-grid .media-card,.page.is-active .clip-grid .media-card{
+ animation:mediaArrive .85s cubic-bezier(.18,.75,.22,1) both!important;
+}
+.page.is-active .media-grid .media-card:nth-child(2),.page.is-active .clip-grid .media-card:nth-child(2){animation-delay:.1s!important}
+.page.is-active .media-grid .media-card:nth-child(3),.page.is-active .clip-grid .media-card:nth-child(3){animation-delay:.2s!important}
+.page.is-active .media-grid .media-card:nth-child(4),.page.is-active .clip-grid .media-card:nth-child(4){animation-delay:.3s!important}
+.page.is-active .media-grid .media-card:nth-child(5),.page.is-active .clip-grid .media-card:nth-child(5){animation-delay:.4s!important}
+.page.is-active .media-grid .media-card:nth-child(6){animation-delay:.5s!important}
+@keyframes mediaArrive{
+ from{opacity:0;transform:translateY(38px) rotate(var(--tilt,0deg)) scale(.94);filter:blur(3px)}
+ to{opacity:1;transform:translateY(0) rotate(0) scale(1);filter:blur(0)}
+}
+.page .media-grid .media-card:hover,.page .clip-grid .media-card:hover{
+ transform:translateY(-7px) scale(1.025)!important;z-index:5;filter:drop-shadow(0 12px 12px #40372220)
+}
+.page .media-grid .media-card img,.page .media-grid .media-card video,
+.page .clip-grid .media-card video{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.page .media-grid .media-card:hover img,.page .media-grid .media-card:hover video,
+.page .clip-grid .media-card:hover video{transform:scale(1.035)!important}
 .page .photo video{background:transparent!important}
-.page .media-card .photo video{animation:videoDrop 1.15s cubic-bezier(.16,.76,.2,1) both}
-@keyframes videoDrop{0%{opacity:0;transform:translateY(-65px) rotate(1deg);filter:blur(4px)}70%{opacity:1;transform:translateY(5px);filter:blur(0)}100%{opacity:1;transform:translateY(0)}}
-/* Opener and ending are intentional graphic compositions until new photos are chosen */
-.cover-typography{height:68vh;position:relative;display:flex;align-items:center;justify-content:center}
-.cover-typography:before{content:"";position:absolute;width:min(34vw,390px);aspect-ratio:1;border:1px solid #87947b88;border-radius:50%;box-shadow:0 0 0 24px #87947b12,0 0 0 50px #87947b0b}
-.cover-orbit,.end-orbit{position:absolute;font:10px 'DM Mono',monospace;letter-spacing:.16em;color:#71816a}
-.orbit-one{top:12%;left:10%;transform:rotate(-8deg)}.orbit-two{right:4%;bottom:17%;transform:rotate(7deg)}
-.cover-scribble{position:absolute;font-size:110px;color:#b97860;opacity:.8;animation:float 5s ease-in-out infinite}
-.cover-lines{position:relative;display:flex;flex-direction:column;gap:14px;transform:rotate(-5deg);font:italic clamp(18px,2.1vw,28px) 'Playfair Display',serif;color:#52634f}
-.cover-lines span:nth-child(2){margin-left:34px;color:#9b745c}.cover-lines span:nth-child(3){margin-left:68px;color:#718b91}
-.cover-hand,.end-hand{position:absolute;bottom:9%;right:9%;font:italic 20px 'Playfair Display',serif;color:#a86f58;transform:rotate(-6deg)}
-.end-typography{display:flex;align-items:center;justify-content:center}
-.end-typography:before{content:"";position:absolute;width:72%;height:76%;border:1px dashed #829078;border-radius:48% 52% 43% 57%;transform:rotate(-13deg);background:radial-gradient(ellipse,#d8d0ad66,transparent 70%)}
-.end-symbol{font-size:clamp(100px,17vw,220px);color:#829078;animation:float 6s ease-in-out infinite;z-index:1}
-.end-orbit{top:13%;left:7%;transform:rotate(-7deg)}.end-hand{bottom:12%;right:5%}
-@media(max-width:760px){.page .media-grid .media-card,.page[aria-label="Les singes"] .clip-grid .media-card{left:4%;width:92%}.page[aria-label="Les singes"] .clip-grid{height:44vh!important}.cover-typography{height:30vh;min-height:180px}.cover-lines{font-size:18px}.cover-typography:before{width:55vw}}
+.page .photo video:after{display:none!important}
+.page .stamp,.page .scrap-note{position:relative;z-index:2}
+.page[aria-label="Les capybaras"] .stamp{display:none!important}
+.page[aria-label="Les petites rencontres"] .scrap-note{display:none!important}
+.page[aria-label="Ce que le voyage a changé"] .frame.a{display:none!important}
+.page[aria-label="Ce que le voyage a changé"] .collage{height:52vh}
+.page[aria-label="Ce que le voyage a changé"] .frame.b{width:85%;height:90%;left:8%;top:5%;transform:rotate(-2deg)}
+.page[aria-label="Les serpents et les jaguars"] .species-gallery .species-card{
+ border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;
+}
+.page[aria-label="Les serpents et les jaguars"] .species-gallery img{object-fit:contain!important}
+@media(max-width:760px){
+ .page .media-grid,.page[aria-label="Les coatis"] .media-grid,
+ .page[aria-label="Les petites rencontres"] .media-grid,
+ .page[aria-label="Les animaux du zoo"] .media-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:minmax(125px,24vh);gap:12px!important
+ }
+ .page .media-grid .media-card:nth-child(1),.page .media-grid .media-card:nth-child(6){grid-column:span 1}
+ .page[aria-label="Les singes"] .clip-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:minmax(130px,24vh);gap:12px!important}
+ .page[aria-label="Les singes"] .clip-grid .media-card,
+ .page[aria-label="Les singes"] .clip-grid .media-card:nth-child(4),
+ .page[aria-label="Les singes"] .clip-grid .media-card:nth-child(5){grid-column:span 1}
+}
 </style>
 </head>
 <body>
