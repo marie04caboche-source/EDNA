@@ -765,6 +765,30 @@ html,body{background:#e8d9b8}
  100%{opacity:1;clip-path:inset(0 0 0 0);filter:grayscale(0);transform:translate(0,0) rotate(0) scale(1)}
 }
 
+
+/* New personal photos */
+.page[aria-label="La faune en ville"] .triptych{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:clamp(10px,1.4vw,20px)!important;height:43vh!important;
+}
+.page[aria-label="La faune en ville"] .triptych .tile{
+ padding:0!important;background:transparent!important;box-shadow:none!important;border:0!important;
+ transform:none!important;overflow:hidden!important;
+}
+.page[aria-label="La faune en ville"] .triptych .photo{
+ height:100%!important;background:transparent!important;box-shadow:none!important;overflow:hidden!important;
+}
+.page[aria-label="La faune en ville"] .triptych img{
+ width:100%!important;height:100%!important;object-fit:contain!important;
+}
+.page[aria-label="La faune en ville"] .triptych .caption{display:none!important}
+.page[aria-label="Fin du carnet"] .end-art img{object-fit:contain!important}
+@media(max-width:760px){
+ .page[aria-label="La faune en ville"] .triptych{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;height:42vh!important;
+ }
+}
+
 </style>
 </head>
 <body>
@@ -776,7 +800,7 @@ html,body{background:#e8d9b8}
 
 <section class="page" aria-label="Avant le départ"><div class="page-inner layout"><div class="copy"><div class="eyebrow reveal">01 · Avant le départ</div><h2 class="reveal delay1">Je m'attendais<br>à découvrir <em>une autre faune.</em></h2><p class="lead reveal delay2">Avant de partir au Brésil, j'imaginais des singes dans les arbres, des animaux inconnus au détour d'un chemin, peut-être même des serpents ou des baleines.</p><p class="small-copy reveal delay3">J'avais en tête un Brésil très différent de ce que je connaissais. Je pensais que les animaux seraient partout, et que chaque sortie pourrait réserver une surprise.</p><div class="scrap-note reveal delay3">Ouvrir l'œil, partout.</div></div><div class="cover-typography reveal"><span class="cover-orbit orbit-one">BRÉSIL · 2026</span><span class="cover-orbit orbit-two">FAUNE & RENCONTRES</span><div class="cover-scribble">✳</div><div class="cover-lines"><span>singes dans les arbres</span><span>serpents sur les sentiers</span><span>baleines au large</span></div><span class="cover-hand">Le carnet commence ici.</span></div></div></section>
 
-<section class="page" aria-label="La faune en ville"><div class="page-inner"><div class="heading-row"><div><div class="eyebrow reveal">02 · Premiers jours</div><h2 class="reveal delay1">Le sauvage<br>est-il si loin ?</h2></div><p class="lead reveal delay2">À Curitiba, puis dans les autres villes, je découvre d'abord une faune beaucoup plus familière que prévu.</p></div><div class="triptych"><div class="tile reveal"><div class="photo rotate90"><img src="images/quotidien-chien.jpeg" alt="Chien croisé dans la rue, photo tournée"></div><div class="caption">AU FIL DES RUES</div></div><div class="tile reveal delay1"><div class="photo"><img src="images/quotidien-oiseaux.jpg" alt="Oiseau observé à Rio"></div><div class="caption">RIO DE JANEIRO</div></div><div class="tile reveal delay2"><div class="photo"><img src="images/quotidien-curitiba.jpg" alt="Scène du quotidien à Curitiba"></div><div class="caption">CURITIBA · 2026</div></div></div><div class="scrap-note reveal delay3" style="position:absolute;right:2%;bottom:1%">Finalement, une grande ville reste une grande ville.</div></div></section>
+<section class="page" aria-label="La faune en ville"><div class="page-inner"><div class="heading-row"><div><div class="eyebrow reveal">02 · Premiers jours</div><h2 class="reveal delay1">Le sauvage<br>est-il si loin ?</h2></div><p class="lead reveal delay2">À Curitiba, puis dans les autres villes, je découvre d'abord une faune beaucoup plus familière que prévu.</p></div><div class="triptych"><div class="tile reveal"><div class="photo"><img src="images/page-02-ouverture.jpg" alt="Photographie d’ouverture du voyage au Brésil"></div><div class="caption">BRÉSIL · 2026</div></div><div class="tile reveal delay1"><div class="photo rotate90"><img src="images/quotidien-chien.jpeg" alt="Chien croisé dans la rue, photo tournée"></div><div class="caption">AU FIL DES RUES</div></div><div class="tile reveal delay1"><div class="photo"><img src="images/quotidien-oiseaux.jpg" alt="Oiseau observé à Rio"></div><div class="caption">RIO DE JANEIRO</div></div><div class="tile reveal delay2"><div class="photo"><img src="images/quotidien-curitiba.jpg" alt="Scène du quotidien à Curitiba"></div><div class="caption">CURITIBA · 2026</div></div></div><div class="scrap-note reveal delay3" style="position:absolute;right:2%;bottom:1%">Finalement, une grande ville reste une grande ville.</div></div></section>
 
 <section class="page" aria-label="Les capybaras"><div class="page-inner layout reverse"><div class="media-grid reveal">
 <div class="media-card "><div class="photo"><img src="images/rencontre-capybaras-01.jpeg" alt="Capybara au parc Barigui"></div><div class="caption">PARQUE BARIGUI</div></div>
@@ -833,7 +857,7 @@ html,body{background:#e8d9b8}
 
 <section class="page" aria-label="Ce que le voyage a changé"><div class="page-inner layout"><div class="copy"><div class="eyebrow reveal">11 · En chemin</div><h2 class="reveal delay1">J'ai changé<br>ma façon de <em>regarder.</em></h2><p class="lead reveal delay2">Je suis partie en pensant chercher des animaux extraordinaires. J'ai finalement découvert que la faune faisait partie du quotidien, parfois tout près de nous, dans les parcs, les rues et les paysages traversés.</p><p class="small-copy reveal delay3">Il y a eu des rencontres inattendues, des animaux observés en liberté, d'autres au zoo, des présences familières et des absences. Ce sont toutes ces nuances qui ont composé mon voyage.</p><div class="scrap-note reveal delay3">Le sauvage n'était pas toujours là où je l'attendais.</div></div><div class="collage"><div class="frame a reveal field-note"><div class="field-note-inner"><span class="field-stamp">CARNET · BRÉSIL</span><strong>Observer<br>autrement.</strong><p>Les rencontres, les détails<br>et les traces du quotidien.</p><span class="field-hand">Tout compte.</span></div></div><div class="frame b reveal"><div class="photo"><img src="images/detail-tag-capybara.jpeg" alt="Détail de street art représentant un capybara"></div><div class="caption">LES TRACES DU QUOTIDIEN</div></div></div></div></section>
 
-<section class="page" aria-label="Fin du carnet"><div class="page-inner end-page"><div class="copy"><div class="eyebrow reveal">12 · Dernière page</div><h2 class="end-title reveal delay1">La recherche<br>continue.</h2><p class="lead reveal delay2">Je n'ai pas vu tout ce que j'espérais. Mais j'ai appris à remarquer ce que je n'aurais peut-être pas regardé avant.</p><p class="end-emphasis reveal delay3">Et finalement, c'est peut-être ça, partir à la recherche du sauvage : accepter de se laisser surprendre.</p><div class="stamp reveal delay3">CARNET REFERMÉ · CURIOSITÉ OUVERTE</div></div><div class="end-art end-typography reveal delay2"><img src="images/page-14-fin.jpg" alt="Photographie personnelle de clôture du voyage"><span class="end-orbit">BRÉSIL · 2026</span><div class="end-symbol">✳</div><span class="end-hand">À suivre, ailleurs.</span></div></div></section>
+<section class="page" aria-label="Fin du carnet"><div class="page-inner end-page"><div class="copy"><div class="eyebrow reveal">12 · Dernière page</div><h2 class="end-title reveal delay1">La recherche<br>continue.</h2><p class="lead reveal delay2">Je n'ai pas vu tout ce que j'espérais. Mais j'ai appris à remarquer ce que je n'aurais peut-être pas regardé avant.</p><p class="end-emphasis reveal delay3">Et finalement, c'est peut-être ça, partir à la recherche du sauvage : accepter de se laisser surprendre.</p><div class="stamp reveal delay3">CARNET REFERMÉ · CURIOSITÉ OUVERTE</div></div><div class="end-art end-typography reveal delay2"><img src="images/page-14-fin.HEIC" alt="Photographie personnelle de clôture du voyage"><span class="end-orbit">BRÉSIL · 2026</span><div class="end-symbol">✳</div><span class="end-hand">À suivre, ailleurs.</span></div></div></section>
 </main>
 <footer class="footer-nav"><button class="nav-btn" id="prev" disabled>← Précédent</button><span class="counter" id="counter">01 / 14</span><button class="nav-btn" id="next">Suivant →</button></footer>
 <script>
