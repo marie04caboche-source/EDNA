@@ -600,6 +600,152 @@ html,body{background:#e8d9b8}
  .page[aria-label="Les singes"] .clip-grid .media-card:nth-child(4),
  .page[aria-label="Les singes"] .clip-grid .media-card:nth-child(5){grid-column:span 1}
 }
+
+/* ART DIRECTION V6 — full-size documentary images, no Polaroid clutter */
+.page{overflow:hidden!important}
+.page:before{inset:0!important;clip-path:inset(0)!important}
+.page:after{display:none!important}
+.page[aria-label="Les capybaras"] .page-inner,
+.page[aria-label="Les coatis"] .page-inner,
+.page[aria-label="Les petites rencontres"] .page-inner,
+.page[aria-label="Les animaux du zoo"] .page-inner{
+ display:flex!important;flex-direction:column!important;justify-content:center!important;gap:14px!important;
+}
+.page[aria-label="Les capybaras"] .copy,
+.page[aria-label="Les coatis"] .copy,
+.page[aria-label="Les petites rencontres"] .heading-row,
+.page[aria-label="Les animaux du zoo"] .copy{order:0!important;width:100%!important;flex:0 0 auto}
+.page[aria-label="Les capybaras"] .media-grid,
+.page[aria-label="Les coatis"] .media-grid,
+.page[aria-label="Les petites rencontres"] .media-grid,
+.page[aria-label="Les animaux du zoo"] .media-grid{
+ order:1!important;width:100%!important;max-width:none!important;flex:1 1 auto!important;
+ min-height:0!important;height:auto!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ grid-template-rows:repeat(2,minmax(0,1fr))!important;grid-auto-rows:unset!important;
+ gap:clamp(10px,1.3vw,20px)!important;align-content:stretch!important;
+}
+.page[aria-label="Les coatis"] .media-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important}
+.page[aria-label="Les animaux du zoo"] .media-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:1fr!important}
+.page[aria-label="Les capybaras"] .media-grid .media-card:nth-child(1),
+.page[aria-label="Les capybaras"] .media-grid .media-card:nth-child(2),
+.page[aria-label="Les capybaras"] .media-grid .media-card:nth-child(6),
+.page[aria-label="Les coatis"] .media-grid .media-card:nth-child(1),
+.page[aria-label="Les animaux du zoo"] .media-grid .media-card:first-child{grid-column:auto!important;grid-row:auto!important}
+.page[aria-label="Les capybaras"] .copy .stamp,
+.page[aria-label="Les coatis"] .copy .scrap-note,
+.page[aria-label="Les animaux du zoo"] .copy .stamp,
+.page[aria-label="Les petites rencontres"] .scrap-note{display:none!important}
+.page[aria-label="Les capybaras"] .media-card,
+.page[aria-label="Les coatis"] .media-card,
+.page[aria-label="Les petites rencontres"] .media-card,
+.page[aria-label="Les animaux du zoo"] .media-card{
+ padding:0!important;margin:0!important;background:transparent!important;border:0!important;
+ border-radius:0!important;box-shadow:none!important;overflow:visible!important;
+}
+.page[aria-label="Les capybaras"] .media-card .photo,
+.page[aria-label="Les coatis"] .media-card .photo,
+.page[aria-label="Les petites rencontres"] .media-card .photo,
+.page[aria-label="Les animaux du zoo"] .media-card .photo{
+ width:100%!important;height:100%!important;min-height:0!important;aspect-ratio:auto!important;
+ overflow:hidden!important;background:transparent!important;box-shadow:none!important;
+}
+.page[aria-label="Les capybaras"] .media-card img,
+.page[aria-label="Les capybaras"] .media-card video,
+.page[aria-label="Les coatis"] .media-card img,
+.page[aria-label="Les coatis"] .media-card video,
+.page[aria-label="Les petites rencontres"] .media-card img,
+.page[aria-label="Les petites rencontres"] .media-card video,
+.page[aria-label="Les animaux du zoo"] .media-card img,
+.page[aria-label="Les animaux du zoo"] .media-card video{
+ width:100%!important;height:100%!important;object-fit:contain!important;
+ filter:none!important;box-shadow:none!important;display:block!important;
+}
+.page[aria-label="Les capybaras"] .media-card .caption,
+.page[aria-label="Les coatis"] .media-card .caption,
+.page[aria-label="Les petites rencontres"] .media-card .caption,
+.page[aria-label="Les animaux du zoo"] .media-card .caption,
+.page[aria-label="Les singes"] .media-card .caption,
+.page[aria-label="Les chiens"] .tile .caption{display:none!important}
+.page[aria-label="Les capybaras"] .copy{margin:0!important}
+.page[aria-label="Les capybaras"] .copy .small-copy{max-width:760px!important}
+.page[aria-label="Les coatis"] .copy{max-width:950px!important}
+.page[aria-label="Les coatis"] .copy .small-copy{display:none!important}
+.page[aria-label="Les petites rencontres"] .heading-row{margin:0!important}
+.page[aria-label="Les petites rencontres"] .media-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important}
+.page[aria-label="Les animaux du zoo"] .copy .small-copy{display:none!important}
+.page[aria-label="Les animaux du zoo"] .detail-page{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:14px!important}
+.page[aria-label="Les animaux du zoo"] .media-grid{height:48vh!important}
+.page[aria-label="Les singes"] .clip-grid{
+ height:48vh!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;
+ grid-auto-rows:unset!important;gap:18px!important;overflow:visible!important;
+}
+.page[aria-label="Les singes"] .clip-grid .media-card{min-height:0!important;overflow:visible!important}
+.page[aria-label="Les singes"] .clip-grid .photo{height:100%!important;overflow:hidden!important}
+.page[aria-label="Les singes"] .clip-grid video{object-fit:contain!important}
+.page[aria-label="Les singes"] .small-copy{margin-top:5px!important;max-width:900px!important}
+.page[aria-label="Les chiens"] .dog-strip{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ height:47vh!important;gap:22px!important;
+}
+.page[aria-label="Les chiens"] .dog-strip .tile{
+ padding:0!important;background:transparent!important;box-shadow:none!important;
+ border:0!important;overflow:hidden!important;transform:none!important;
+}
+.page[aria-label="Les chiens"] .dog-strip .photo{height:100%!important;background:transparent!important;box-shadow:none!important}
+.page[aria-label="Les chiens"] .dog-strip img{object-fit:contain!important;width:100%!important;height:100%!important}
+.page[aria-label="Les chiens"] .small-copy{max-width:1000px!important;margin-top:8px!important}
+.page[aria-label="Les singes"] .handwrite-note{
+ position:relative;z-index:3;align-self:flex-end;margin:-8px 7% 0 0;
+ color:#a66e54;font:italic 600 clamp(24px,3vw,38px) 'Playfair Display',serif;
+ transform:rotate(-7deg);width:max-content;
+ clip-path:inset(0 100% 0 0);
+}
+.page.is-active[aria-label="Les singes"] .handwrite-note{animation:writeOn 1.5s steps(18,end) .45s forwards}
+@keyframes writeOn{to{clip-path:inset(0 0 0 0)}}
+.page.is-active .media-grid .media-card,
+.page.is-active .clip-grid .media-card{
+ animation:photoDevelop 1.05s cubic-bezier(.16,.78,.2,1) both!important;
+}
+.page.is-active .media-grid .media-card:nth-child(2),
+.page.is-active .clip-grid .media-card:nth-child(2){animation-delay:.12s!important}
+.page.is-active .media-grid .media-card:nth-child(3),
+.page.is-active .clip-grid .media-card:nth-child(3){animation-delay:.24s!important}
+.page.is-active .media-grid .media-card:nth-child(4),
+.page.is-active .clip-grid .media-card:nth-child(4){animation-delay:.36s!important}
+.page.is-active .media-grid .media-card:nth-child(5),
+.page.is-active .clip-grid .media-card:nth-child(5){animation-delay:.48s!important}
+.page.is-active .media-grid .media-card:nth-child(6){animation-delay:.6s!important}
+@keyframes photoDevelop{
+ 0%{opacity:0;clip-path:inset(0 100% 0 0);filter:grayscale(1);transform:translateY(14px) scale(.97)}
+ 68%{opacity:1;filter:grayscale(.25)}
+ 100%{opacity:1;clip-path:inset(0 0 0 0);filter:grayscale(0);transform:translateY(0) scale(1)}
+}
+.page .media-grid .media-card:hover,.page .clip-grid .media-card:hover{
+ transform:translateY(-7px) scale(1.025)!important;z-index:6;
+}
+.page .media-grid .media-card:hover img,.page .media-grid .media-card:hover video,
+.page .clip-grid .media-card:hover video{transform:scale(1.025)!important}
+.page[aria-label="Fin du carnet"] .end-art{
+ height:60vh!important;position:relative!important;overflow:hidden!important;
+}
+.page[aria-label="Fin du carnet"] .end-art img{
+ display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;
+ clip-path:polygon(5% 2%,96% 0,100% 95%,2% 100%)!important;
+}
+@media(max-width:760px){
+ .page[aria-label="Les capybaras"] .media-grid,
+ .page[aria-label="Les coatis"] .media-grid,
+ .page[aria-label="Les petites rencontres"] .media-grid,
+ .page[aria-label="Les animaux du zoo"] .media-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(3,minmax(0,1fr))!important}
+ .page[aria-label="Les coatis"] .media-grid{grid-template-rows:repeat(2,minmax(0,1fr))!important}
+ .page[aria-label="Les animaux du zoo"] .media-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:1fr!important}
+ .page[aria-label="Les chiens"] .dog-strip{height:34vh!important;gap:8px!important}
+ .page[aria-label="Les singes"] .clip-grid{height:42vh!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(3,minmax(0,1fr))!important}
+ .page[aria-label="Les singes"] .clip-grid .media-card,
+ .page[aria-label="Les singes"] .clip-grid .media-card:nth-child(4),
+ .page[aria-label="Les singes"] .clip-grid .media-card:nth-child(5){grid-column:span 1!important}
+}
+
 </style>
 </head>
 <body>
@@ -629,7 +775,7 @@ html,body{background:#e8d9b8}
 <div class="media-card "><div class="photo"><video src="images/rencontre-coatis-04.mp4" autoplay muted loop playsinline preload="metadata"></video></div><div class="caption">SUR LE VIF · 03</div></div>
 </div></div></section>
 
-<section class="page" aria-label="Les singes"><div class="page-inner"><div class="heading-row"><div><div class="eyebrow reveal">05 · Deux environnements</div><h2 class="reveal delay1">Les singes,<br>en liberté ou au zoo.</h2></div><p class="lead reveal delay2">J'en ai observé dans différents contextes. Et cela change beaucoup la manière de les regarder.</p></div><div class="clip-grid reveal">
+<section class="page" aria-label="Les singes"><div class="page-inner"><div class="heading-row"><div><div class="eyebrow reveal">05 · Deux environnements</div><h2 class="reveal delay1">Les singes,<br>en liberté ou au zoo.</h2></div><p class="lead reveal delay2">J'en ai observé dans différents contextes. Et cela change beaucoup la manière de les regarder.</p></div><div class="handwrite-note" aria-hidden="true">Iguaçu</div><div class="clip-grid reveal">
 <div class="media-card "><div class="photo"><video src="images/rencontre-singes-iguacu-01.mp4" autoplay muted loop playsinline preload="metadata"></video></div><div class="caption">IGUAÇU · 01 · EN LIBERTÉ</div></div>
 <div class="media-card "><div class="photo"><video src="images/rencontre-singes-iguacu-02.mp4" autoplay muted loop playsinline preload="metadata"></video></div><div class="caption">IGUAÇU · 02 · EN LIBERTÉ</div></div>
 <div class="media-card "><div class="photo"><video src="images/rencontre-singes-iguacu-03.mp4" autoplay muted loop playsinline preload="metadata"></video></div><div class="caption">IGUAÇU · 03 · EN LIBERTÉ</div></div>
@@ -654,7 +800,7 @@ html,body{background:#e8d9b8}
 
 <section class="page" aria-label="Les plumes du paon"><div class="page-inner feather-page"><div class="feather-bg reveal"><img src="images/detail-plumes-paon-01.jpeg" alt="Gros plan artistique sur les plumes du paon"></div><div class="feather-overlay reveal delay2"><div class="eyebrow">Détail · Carnet visuel</div><h2>Un fragment<br>de <em>sauvage.</em></h2><p>Parfois, il n'y a pas besoin de voir l'animal en entier. Juste une couleur, une texture, un détail qui arrête le regard.</p><div class="stamp">PAUSE SUR IMAGE</div></div><div class="sticker rust" style="right:2%;top:7%">REGARDER<br>DE PLUS PRÈS</div></div></section>
 
-<section class="page" aria-label="Les chiens"><div class="page-inner"><div class="heading-row"><div><div class="eyebrow reveal">08 · D'un lieu à l'autre</div><h2 class="reveal delay1">Toujours<br>quelque part.</h2></div><p class="lead reveal delay2">Des rues aux plages, de Curitiba à Ilha do Mel, les chiens ont été parmi les animaux que j'ai le plus souvent croisés.</p></div><div class="dog-strip"><div class="tile reveal"><div class="photo"><img src="images/rencontre-chiens-02.jpg" alt="Chien croisé en ville au Brésil"></div><div class="caption">EN VILLE</div></div><div class="tile reveal delay1"><div class="photo"><img src="images/rencontre-chiens-01.jpeg" alt="Chien rencontré à Ilha do Mel"></div><div class="caption">ILHA DO MEL</div></div><div class="tile reveal delay2"><div class="photo"><img src="images/rencontre-chiens-03.jpeg" alt="Chien rencontré à São Sebastião"></div><div class="caption">SÃO SEBASTIÃO</div></div></div><p class="small-copy reveal delay3" style="margin-top:14px;max-width:900px">Ce qui m'a marquée, c'est le nombre de chiens abandonnés que j'ai croisés. Ils étaient très nombreux, et partout : dans les grandes villes, au bord des routes, sur les plages, jusque sur de petites îles comme Ilha do Mel. Ce n'était pas une rencontre isolée, mais une réalité que je retrouvais à chaque étape du voyage. Certains étaient seuls, d'autres étaient nourris par des habitants ou accompagnés. Je ne connais pas leur histoire, mais cette présence massive m'a profondément marquée.</p></div></section>
+<section class="page" aria-label="Les chiens"><div class="page-inner"><div class="heading-row"><div><div class="eyebrow reveal">08 · D'un lieu à l'autre</div><h2 class="reveal delay1">Toujours<br>quelque part.</h2></div><p class="lead reveal delay2">Des rues aux plages, de Curitiba à Ilha do Mel, les chiens ont été parmi les animaux que j'ai le plus souvent croisés.</p></div><div class="dog-strip"><div class="tile reveal"><div class="photo"><img src="images/rencontre-chiens-01.jpeg" alt="Chien rencontré à Ilha do Mel"></div><div class="caption">ILHA DO MEL</div></div><div class="tile reveal delay1"><div class="photo"><img src="images/rencontre-chiens-02.jpg" alt="Chien croisé en ville au Brésil"></div><div class="caption">EN VILLE</div></div><div class="tile reveal delay2"><div class="photo"><img src="images/rencontre-chiens-03.jpeg" alt="Chien rencontré à São Sebastião"></div><div class="caption">SÃO SEBASTIÃO</div></div></div><p class="small-copy reveal delay3" style="margin-top:14px;max-width:900px">Ce qui m'a marquée, c'est le nombre de chiens abandonnés que j'ai croisés. Ils étaient très nombreux, et partout : dans les grandes villes, au bord des routes, sur les plages, jusque sur de petites îles comme Ilha do Mel. Ce n'était pas une rencontre isolée, mais une réalité que je retrouvais à chaque étape du voyage. Certains étaient seuls, d'autres étaient nourris par des habitants ou accompagnés. Je ne connais pas leur histoire, mais cette présence massive m'a profondément marquée.</p></div></section>
 
 <section class="page" aria-label="Les baleines espérées"><div class="page-inner absence"><div class="copy"><div class="eyebrow reveal">09 · Ce que j'espérais</div><h2 class="reveal delay1">Les baleines,<br>hors champ.</h2><p class="lead reveal delay2">Je voulais aussi voir les baleines. J'avais imaginé cette rencontre comme l'un des grands moments du voyage… mais elle n'a finalement pas eu lieu.</p><p class="small-copy reveal delay3">Elles restent dans ce carnet comme une image marquante, un rendez-vous que je n'ai pas réussi à saisir cette fois-ci.</p><div class="scrap-note reveal delay3">Certaines rencontres restent à venir.</div></div><div class="whale-gallery reveal">
 <div class="whale-photo whale-one"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b4/Humpback_whale_at_the_surface_off_Arraial_do_Cabo%2C_Brazil.jpg" alt="Baleine à bosse au large d'Arraial do Cabo, Brésil"><span>BALEINE À BOSSE · ARRAIAL DO CABO · PHOTO : WILFREDOR · CC0</span></div>
@@ -668,7 +814,7 @@ html,body{background:#e8d9b8}
 
 <section class="page" aria-label="Ce que le voyage a changé"><div class="page-inner layout"><div class="copy"><div class="eyebrow reveal">11 · En chemin</div><h2 class="reveal delay1">J'ai changé<br>ma façon de <em>regarder.</em></h2><p class="lead reveal delay2">Je suis partie en pensant chercher des animaux extraordinaires. J'ai finalement découvert que la faune faisait partie du quotidien, parfois tout près de nous, dans les parcs, les rues et les paysages traversés.</p><p class="small-copy reveal delay3">Il y a eu des rencontres inattendues, des animaux observés en liberté, d'autres au zoo, des présences familières et des absences. Ce sont toutes ces nuances qui ont composé mon voyage.</p><div class="scrap-note reveal delay3">Le sauvage n'était pas toujours là où je l'attendais.</div></div><div class="collage"><div class="frame a reveal field-note"><div class="field-note-inner"><span class="field-stamp">CARNET · BRÉSIL</span><strong>Observer<br>autrement.</strong><p>Les rencontres, les détails<br>et les traces du quotidien.</p><span class="field-hand">Tout compte.</span></div></div><div class="frame b reveal"><div class="photo"><img src="images/detail-tag-capybara.jpeg" alt="Détail de street art représentant un capybara"></div><div class="caption">LES TRACES DU QUOTIDIEN</div></div></div></div></section>
 
-<section class="page" aria-label="Fin du carnet"><div class="page-inner end-page"><div class="copy"><div class="eyebrow reveal">12 · Dernière page</div><h2 class="end-title reveal delay1">La recherche<br>continue.</h2><p class="lead reveal delay2">Je n'ai pas vu tout ce que j'espérais. Mais j'ai appris à remarquer ce que je n'aurais peut-être pas regardé avant.</p><p class="end-emphasis reveal delay3">Et finalement, c'est peut-être ça, partir à la recherche du sauvage : accepter de se laisser surprendre.</p><div class="stamp reveal delay3">CARNET REFERMÉ · CURIOSITÉ OUVERTE</div></div><div class="end-art end-typography reveal delay2"><span class="end-orbit">BRÉSIL · 2026</span><div class="end-symbol">✳</div><span class="end-hand">À suivre, ailleurs.</span></div></div></section>
+<section class="page" aria-label="Fin du carnet"><div class="page-inner end-page"><div class="copy"><div class="eyebrow reveal">12 · Dernière page</div><h2 class="end-title reveal delay1">La recherche<br>continue.</h2><p class="lead reveal delay2">Je n'ai pas vu tout ce que j'espérais. Mais j'ai appris à remarquer ce que je n'aurais peut-être pas regardé avant.</p><p class="end-emphasis reveal delay3">Et finalement, c'est peut-être ça, partir à la recherche du sauvage : accepter de se laisser surprendre.</p><div class="stamp reveal delay3">CARNET REFERMÉ · CURIOSITÉ OUVERTE</div></div><div class="end-art end-typography reveal delay2"><img src="images/page-14-fin.jpg" alt="Photographie personnelle de clôture du voyage"><span class="end-orbit">BRÉSIL · 2026</span><div class="end-symbol">✳</div><span class="end-hand">À suivre, ailleurs.</span></div></div></section>
 </main>
 <footer class="footer-nav"><button class="nav-btn" id="prev" disabled>← Précédent</button><span class="counter" id="counter">01 / 14</span><button class="nav-btn" id="next">Suivant →</button></footer>
 <script>
