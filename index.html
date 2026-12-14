@@ -1087,6 +1087,88 @@ html,body{background:#e8d9b8}
  .page.is-active .reveal,.page.is-active .animal-visual,.page.is-active .dog-item,.page.is-active .media-card,.page.is-active .city-image,.page.is-active .end-art,.page.is-active .closing-illustration{animation:none!important}
 }
 
+
+/* Correction ciblée : coatis en deux zones lisibles, chiens sans chevauchement */
+.page[aria-label="Les coatis"] .coati-gallery{
+ display:grid!important;grid-template-columns:1.08fr 1fr!important;
+ grid-template-rows:1fr!important;gap:clamp(16px,2vw,30px)!important;
+ height:60vh!important;min-height:0;
+}
+.page[aria-label="Les coatis"] .coati-landscape-stack{
+ display:grid;grid-template-rows:1fr 1fr;gap:clamp(12px,1.5vw,20px);min-width:0;min-height:0;
+}
+.page[aria-label="Les coatis"] .coati-landscape-stack .animal-visual{
+ width:100%;height:100%;min-height:0;overflow:hidden;
+}
+.page[aria-label="Les coatis"] .coati-landscape-stack img,
+.page[aria-label="Les coatis"] .coati-landscape-stack video{
+ width:100%;height:100%;object-fit:contain!important;
+}
+.page[aria-label="Les coatis"] .coati-portrait-pair{
+ display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.2vw,18px);
+ min-width:0;min-height:0;align-items:stretch;
+}
+.page[aria-label="Les coatis"] .coati-portrait-pair .animal-visual{
+ height:100%;min-width:0;min-height:0;overflow:hidden;
+}
+.page[aria-label="Les coatis"] .coati-portrait-pair video{
+ width:100%;height:100%;object-fit:contain!important;
+}
+.page[aria-label="Les chiens"] .dog-page{
+ display:grid!important;grid-template-columns:minmax(0,1fr);
+ grid-template-rows:auto minmax(0,34vh) auto!important;
+ align-content:center;justify-content:initial!important;gap:clamp(10px,1.5vh,18px)!important;
+ height:100%;min-height:0;padding:1vh 0 2vh!important;overflow:visible;
+}
+.page[aria-label="Les chiens"] .dog-page .heading-row{
+ position:relative!important;inset:auto!important;display:grid;
+ grid-template-columns:1fr 1fr;align-items:end;gap:2vw;min-height:0;
+}
+.page[aria-label="Les chiens"] .dog-page .dog-strip{
+ position:relative!important;inset:auto!important;display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));height:34vh!important;
+ min-height:0;flex:none!important;margin:0!important;gap:clamp(14px,2vw,28px)!important;
+}
+.page[aria-label="Les chiens"] .dog-page .dog-item{
+ position:relative!important;inset:auto!important;display:flex;flex-direction:column;
+ min-height:0;height:100%;margin:0!important;transform:none!important;
+}
+.page[aria-label="Les chiens"] .dog-page .dog-photo{
+ position:relative!important;inset:auto!important;flex:1;min-height:0;height:auto!important;
+ overflow:hidden;background:#eee5d3;padding:5px;
+}
+.page[aria-label="Les chiens"] .dog-page .dog-photo img{
+ position:relative!important;inset:auto!important;width:100%!important;height:100%!important;
+ object-fit:contain!important;display:block;
+}
+.page[aria-label="Les chiens"] .dog-page .dog-caption{
+ position:relative!important;inset:auto!important;flex:none;margin-top:7px;
+}
+.page[aria-label="Les chiens"] .dog-page .dog-observation{
+ position:relative!important;inset:auto!important;display:block!important;
+ grid-row:3;z-index:1;margin:0!important;padding:12px 18px 13px 22px!important;
+ max-width:none!important;width:100%;height:auto;min-height:0;
+ align-self:start;box-sizing:border-box;overflow:visible;
+ background:#f1e8d7;border-left:3px solid #b77c58;
+ box-shadow:4px 5px 0 #cbbd9d55;
+ font-size:clamp(10px,.88vw,13px)!important;line-height:1.42!important;
+}
+.page[aria-label="Fin du carnet"] .end-art{
+ background:#f1e5cc;padding:8px;box-shadow:8px 12px 0 #c9b99866,0 20px 45px #4e40241e;
+}
+.page[aria-label="Fin du carnet"] .end-art img{
+ display:block!important;width:100%!important;height:100%!important;
+ object-fit:contain!important;opacity:1!important;visibility:visible!important;
+}
+@media(max-width:760px){
+ .page[aria-label="Les coatis"] .coati-gallery{height:54vh!important;grid-template-columns:1fr 1fr!important}
+ .page[aria-label="Les coatis"] .coati-landscape-stack{grid-template-rows:1fr 1fr}
+ .page[aria-label="Les coatis"] .coati-portrait-pair{grid-template-columns:1fr 1fr}
+ .page[aria-label="Les chiens"] .dog-page{grid-template-rows:auto minmax(0,29vh) auto!important;gap:8px!important}
+ .page[aria-label="Les chiens"] .dog-page .dog-strip{height:29vh!important;gap:7px!important}
+ .page[aria-label="Les chiens"] .dog-page .dog-observation{font-size:9px!important;line-height:1.3!important;padding:8px 10px!important}
+}
+
 </style>
 </head>
 <body>
@@ -1112,10 +1194,14 @@ html,body{background:#e8d9b8}
 </div></div></section>
 
 <section class="page" aria-label="Les coatis"><div class="page-inner animal-page coati-page"><div class="animal-heading"><div><div class="eyebrow reveal">04 · Iguaçu</div><h2 class="reveal delay1">Des visiteurs un peu trop <em>curieux.</em></h2></div><div class="animal-intro reveal delay2"><p>À Iguaçu, les coatis se déplacent librement et s'approchent parfois des zones fréquentées par les visiteurs.</p><p>Leur familiarité avec les humains rappelle qu'un animal sauvage reste un animal sauvage : mieux vaut garder ses distances et ne pas le nourrir.</p></div></div><div class="coati-gallery reveal">
+<div class="coati-landscape-stack">
 <div class="animal-visual coati-still"><img src="images/rencontre-coatis-01.jpg" alt="Coati observé à Iguaçu"></div>
 <div class="animal-visual animal-video coati-horizontal"><video src="images/rencontre-coatis-02.mp4" muted loop playsinline preload="none"></video></div>
+</div>
+<div class="coati-portrait-pair">
 <div class="animal-visual animal-video coati-portrait"><video src="images/rencontre-coatis-03.mov" muted loop playsinline preload="none"></video></div>
 <div class="animal-visual animal-video coati-portrait"><video src="images/rencontre-coatis-04.mp4" muted loop playsinline preload="none"></video></div>
+</div>
 </div></div></section>
 
 <section class="page" aria-label="Les singes à Iguaçu"><div class="page-inner animal-page"><div class="animal-heading"><div><div class="eyebrow reveal">05 · Iguaçu</div><h2 class="reveal delay1">Les singes en liberté.</h2></div><div class="animal-intro reveal delay2"><p>À Iguaçu, j'ai observé des singes qui évoluaient librement dans leur environnement. Ce sont des rencontres faites au fil de la visite, sans enclos ni mise en scène.</p></div></div><div class="monkey-iguacu-gallery reveal"><div class="monkey-large"><video src="images/rencontre-singes-iguacu-01.mp4" autoplay muted loop playsinline preload="metadata"></video></div><div class="monkey-large"><video src="images/rencontre-singes-iguacu-02.mp4" autoplay muted loop playsinline preload="metadata"></video></div><div class="monkey-large monkey-portrait"><video src="images/rencontre-singes-iguacu-03.mp4" autoplay muted loop playsinline preload="metadata"></video></div></div><div class="handwrite-note" aria-hidden="true">Iguaçu</div></div></section>
@@ -1148,24 +1234,7 @@ html,body{background:#e8d9b8}
 
 <section class="page" aria-label="Ce que le voyage a changé"><div class="page-inner layout"><div class="copy"><div class="eyebrow reveal">12 · En chemin</div><h2 class="reveal delay1">J'ai changé<br>ma façon de <em>regarder.</em></h2><p class="lead reveal delay2">Je suis partie en pensant chercher des animaux extraordinaires. J'ai finalement découvert que la faune faisait partie du quotidien, parfois tout près de nous, dans les parcs, les rues et les paysages traversés.</p><p class="small-copy reveal delay3">Il y a eu des rencontres inattendues, des animaux observés en liberté, d'autres au zoo, des présences familières et des absences. Ce sont toutes ces nuances qui ont composé mon voyage.</p><div class="scrap-note reveal delay3">Le sauvage n'était pas toujours là où je l'attendais.</div></div><div class="collage"><div class="frame a reveal field-note"><div class="field-note-inner"><span class="field-stamp">CARNET · BRÉSIL</span><strong>Observer<br>autrement.</strong><p>Les rencontres, les détails<br>et les traces du quotidien.</p><span class="field-hand">Tout compte.</span></div></div><div class="frame b reveal reflection-photo-slot"><div class="photo"><div class="reflection-photo-placeholder">PHOTO À AJOUTER</div></div><div class="caption">UNE IMAGE POUR REFERMER LE VOYAGE</div></div></div></div></section>
 
-<section class="page" aria-label="Fin du carnet"><div class="page-inner end-page"><div class="copy"><div class="eyebrow reveal">13 · Dernière page</div><h2 class="end-title reveal delay1">La recherche<br>continue.</h2><p class="lead reveal delay2">Je n'ai pas vu tout ce que j'espérais. Mais j'ai appris à remarquer ce que je n'aurais peut-être pas regardé avant.</p><p class="end-emphasis reveal delay3">Et finalement, c'est peut-être ça, partir à la recherche du sauvage : accepter de se laisser surprendre.</p><div class="stamp reveal delay3">CARNET REFERMÉ · CURIOSITÉ OUVERTE</div></div><div class="end-art end-typography reveal delay2"><svg class="closing-illustration" viewBox="0 0 1000 720" role="img" aria-label="Illustration dessinée du Brésil : capybara, coati, oiseaux et forêt tropicale au bord des chutes d'Iguaçu" xmlns="http://www.w3.org/2000/svg">
-<defs><linearGradient id="paperSky" x2="0" y2="1"><stop stop-color="#f2d9ad"/><stop offset="1" stop-color="#d9e0c3"/></linearGradient><linearGradient id="river" x2="0" y2="1"><stop stop-color="#a7c8c0"/><stop offset="1" stop-color="#6c9b91"/></linearGradient><linearGradient id="fur" x2="0" y2="1"><stop stop-color="#c88c50"/><stop offset="1" stop-color="#80502f"/></linearGradient><filter id="paperGrain"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="8"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .09 0"/></filter></defs>
-<rect width="1000" height="720" fill="#efe4c9"/><rect x="20" y="20" width="960" height="680" rx="8" fill="url(#paperSky)" stroke="#b7a17b" stroke-width="3"/>
-<circle cx="760" cy="145" r="72" fill="#e9a65e" opacity=".8"/><path d="M70 320 Q240 230 420 300 T790 275 T970 290 L970 520 L70 520Z" fill="#91a17c"/><path d="M520 280 Q600 260 680 300 L690 490 L580 490Z" fill="#d9e4d4"/><path d="M680 270 Q730 250 780 290 L790 485 L700 485Z" fill="#c6d9ce"/><path d="M70 410 Q230 365 390 410 T700 390 T970 420 L970 650 L70 650Z" fill="url(#river)"/>
-<path d="M540 320 Q610 350 670 310 Q735 340 810 300 L820 485 Q760 520 690 485 Q620 520 555 480Z" fill="#f3f0d9" opacity=".92"/><path d="M570 345 Q640 370 680 345 M620 390 Q690 420 745 385 M730 330 Q785 360 830 330" fill="none" stroke="#fff9e8" stroke-width="13" stroke-linecap="round" opacity=".8"/>
-<g fill="#526c4e" stroke="#526c4e" stroke-width="8" stroke-linecap="round"><path d="M80 450 Q60 250 115 90 M100 260 Q35 215 28 155 Q105 166 100 260 M110 210 Q180 150 220 165 Q190 235 110 210 M900 500 Q930 270 875 100 M890 260 Q820 200 820 145 Q895 165 890 260 M885 340 Q960 285 975 320 Q940 390 885 340"/></g>
-<g fill="#71845b"><ellipse cx="145" cy="180" rx="65" ry="25" transform="rotate(28 145 180)"/><ellipse cx="80" cy="290" rx="70" ry="25" transform="rotate(-25 80 290)"/><ellipse cx="900" cy="220" rx="65" ry="25" transform="rotate(-35 900 220)"/><ellipse cx="850" cy="370" rx="70" ry="26" transform="rotate(25 850 370)"/></g>
-<!-- Capybara -->
-<g transform="translate(165 410)"><ellipse cx="180" cy="130" rx="178" ry="100" fill="url(#fur)" stroke="#68452e" stroke-width="8"/><ellipse cx="330" cy="84" rx="86" ry="66" fill="#b87943" stroke="#68452e" stroke-width="8"/><ellipse cx="385" cy="104" rx="24" ry="16" fill="#4a382d"/><circle cx="344" cy="57" r="10" fill="#302b25"/><path d="M290 36 Q280 -5 310 0 Q334 10 324 45" fill="#a96c3e" stroke="#68452e" stroke-width="7"/><path d="M45 195 L30 245 M125 208 L112 252 M260 207 L250 250" stroke="#68452e" stroke-width="17" stroke-linecap="round"/><path d="M50 110 Q150 50 260 90" fill="none" stroke="#e1ae70" stroke-width="9" opacity=".7"/></g>
-<!-- Coati -->
-<g transform="translate(690 485)"><path d="M130 75 Q225 5 205 -85 Q190 -140 255 -155" fill="none" stroke="#5a4331" stroke-width="30" stroke-linecap="round"/><path d="M130 75 Q225 5 205 -85 Q190 -140 255 -155" fill="none" stroke="#d3a36a" stroke-width="14" stroke-dasharray="18 17"/><ellipse cx="55" cy="90" rx="95" ry="48" fill="#9a6740" stroke="#60452f" stroke-width="7"/><path d="M-25 85 Q-60 25 -90 70 L-110 112 Q-60 135 -25 110Z" fill="#765137" stroke="#60452f" stroke-width="7"/><circle cx="-55" cy="82" r="8" fill="#27231f"/><path d="M-90 110 L-125 130" stroke="#60452f" stroke-width="12" stroke-linecap="round"/></g>
-<!-- Macaw -->
-<g transform="translate(170 120)"><path d="M20 20 Q-10 85 35 180 Q95 120 80 50Z" fill="#d65e38" stroke="#594735" stroke-width="5"/><path d="M55 60 Q105 100 90 170 L60 155Z" fill="#e7b34d"/><path d="M75 90 Q120 130 102 178 L80 165Z" fill="#4e7e78"/><circle cx="60" cy="28" r="34" fill="#df6c43" stroke="#594735" stroke-width="5"/><path d="M85 28 Q125 18 105 53 Q92 65 78 49" fill="#34332d"/><circle cx="70" cy="20" r="5" fill="#29251f"/></g>
-<!-- Hummingbird -->
-<g transform="translate(760 190)" stroke="#536f61" stroke-width="7" stroke-linecap="round"><path d="M0 0 Q-60 -80 -85 -50 Q-60 10 0 0 L70 18" fill="#5c8c78"/><path d="M-5 -2 Q-5 -95 40 -90 Q60 -50 4 5" fill="#9ab49a"/><path d="M-8 3 L-45 75" fill="none"/><circle cx="3" cy="0" r="13" fill="#567f6a" stroke="none"/></g>
-<g fill="none" stroke="#8d8a67" stroke-width="3" opacity=".7"><path d="M55 610 Q145 585 210 610 T365 605 M580 635 Q680 600 765 630 T940 620"/><path d="M90 75 q45 -35 90 0 M760 70 q40 -25 80 5"/></g>
-<rect x="20" y="20" width="960" height="680" rx="8" filter="url(#paperGrain)" opacity=".5"/>
-</svg><span class="illustration-caption">CARNET DU BRÉSIL · DESSIN DE FIN DE VOYAGE</span></div></div></section>
+<section class="page" aria-label="Fin du carnet"><div class="page-inner end-page"><div class="copy"><div class="eyebrow reveal">13 · Dernière page</div><h2 class="end-title reveal delay1">La recherche<br>continue.</h2><p class="lead reveal delay2">Je n'ai pas vu tout ce que j'espérais. Mais j'ai appris à remarquer ce que je n'aurais peut-être pas regardé avant.</p><p class="end-emphasis reveal delay3">Et finalement, c'est peut-être ça, partir à la recherche du sauvage : accepter de se laisser surprendre.</p><div class="stamp reveal delay3">CARNET REFERMÉ · CURIOSITÉ OUVERTE</div></div><div class="end-art end-typography reveal delay2"><img src="images/page-14-fin.HEIC" alt="Photographie personnelle de clôture du voyage"></div></div></section>
 </main>
 <footer class="footer-nav"><button class="nav-btn" id="prev" disabled>← Précédent</button><span class="counter" id="counter">01 / 14</span><button class="nav-btn" id="next">Suivant →</button></footer>
 <script>
