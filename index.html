@@ -746,6 +746,25 @@ html,body{background:#e8d9b8}
  .page[aria-label="Les singes"] .clip-grid .media-card:nth-child(5){grid-column:span 1!important}
 }
 
+
+/* Clean photo layout on the everyday-fauna page as well */
+.page[aria-label="La faune en ville"] .triptych .tile{
+ padding:0!important;background:transparent!important;box-shadow:none!important;
+ border:0!important;transform:none!important;overflow:hidden!important;
+}
+.page[aria-label="La faune en ville"] .triptych .photo{
+ height:100%!important;background:transparent!important;box-shadow:none!important;
+}
+.page[aria-label="La faune en ville"] .triptych .caption{display:none!important}
+.page[aria-label="La faune en ville"] .triptych img{
+ width:100%!important;height:100%!important;object-fit:contain!important;
+}
+@keyframes photoDevelop{
+ 0%{opacity:0;clip-path:inset(0 100% 0 0);filter:grayscale(1);transform:translate(42px,12px) rotate(2deg) scale(.96)}
+ 68%{opacity:1;filter:grayscale(.25)}
+ 100%{opacity:1;clip-path:inset(0 0 0 0);filter:grayscale(0);transform:translate(0,0) rotate(0) scale(1)}
+}
+
 </style>
 </head>
 <body>
