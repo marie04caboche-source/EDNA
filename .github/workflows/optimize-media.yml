@@ -1,0 +1,70 @@
+name: Optimize documentary media
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'index.html'
+      - '.github/workflows/optimize-media.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  optimize:
+    if: "!contains(github.event.head_commit.message, '[media-optimized]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - name: Install media tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pillow
+      - name: Compress large photographs and videos
+        run: |
+          python - <<'PY'
+          from PIL import Image, ImageOps
+          from pathlib import Path
+          import subprocess, os
+          root = Path('images')
+          image_exts = {'.jpg', '.jpeg', '.png'}
+          for path in root.rglob('*'):
+              if not path.is_file():
+                  continue
+              ext = path.suffix.lower()
+              if ext in image_exts and path.stat().st_size > 900_000:
+                  try:
+                      im = Image.open(path)
+                      im = ImageOps.exif_transpose(im).convert('RGB')
+                      im.thumbnail((1800, 1800), Image.Resampling.LANCZOS)
+                      tmp = path.with_name(path.stem + '.optimized.jpg')
+                      im.save(tmp, 'JPEG', quality=82, optimize=True, progressive=True)
+                      if tmp.stat().st_size < path.stat().st_size:
+                          tmp.replace(path)
+                      else:
+                          tmp.unlink()
+                  except Exception as e:
+                      print('Skipped image', path, e)
+              elif ext in {'.mp4', '.mov'} and path.stat().st_size > 8_000_000:
+                  tmp = path.with_name(path.stem + '.optimized' + path.suffix)
+                  cmd = ['ffmpeg','-y','-i',str(path),'-vf',"scale='min(1280,iw)':-2",' -c:v','libx264','-preset','veryfast','-crf','27','-c:a','aac','-b:a','96k','-movflags','+faststart',str(tmp)]
+                  cmd = [x for x in cmd if x != ' -c:v']
+                  try:
+                      subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                      if tmp.exists() and tmp.stat().st_size < path.stat().st_size:
+                          tmp.replace(path)
+                      elif tmp.exists():
+                          tmp.unlink()
+                  except Exception as e:
+                      print('Skipped video', path, e)
+          PY
+      - name: Commit optimized media
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images/
+          if ! git diff --cached --quiet; then
+            git commit -m "Optimize documentary media [media-optimized]"
+            git push
+          fi
