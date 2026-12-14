@@ -789,6 +789,82 @@ html,body{background:#e8d9b8}
  }
 }
 
+
+/* ART DIRECTION PASS — clean animal imagery, stronger scrapbook motion */
+.tape{display:none!important}
+.page:not(:first-child) .sticker{display:none}
+.tile,.media-card,.frame:not(.paper-card),.video-frame,.whale-photo,.species-card{
+  background:transparent!important;padding:0!important;border:0!important;
+  box-shadow:none!important;overflow:visible!important;
+}
+.tile .photo,.media-card .photo,.frame .photo,.video-frame .photo{
+  box-shadow:0 12px 28px #51463220!important;
+  background:transparent!important;
+}
+.tile .photo,.media-card .photo{height:calc(100% - 25px)!important;min-height:0}
+.tile .caption,.media-card .caption{
+  position:relative!important;left:auto!important;bottom:auto!important;
+  display:block;margin:8px 2px 0!important;padding:0!important;
+  color:#686658!important;font:9px 'DM Mono',monospace!important;
+  letter-spacing:.09em!important;background:transparent!important;
+}
+.tile:nth-child(n),.media-card:nth-child(n){transform:none}
+.photo:has(video):after{display:none}
+.photo video,.monkey-video video{
+  object-fit:contain!important;background:#27312b!important;
+}
+.media-card .photo img{object-fit:contain!important;background:transparent!important}
+.dog-strip .tile .photo{height:calc(100% - 25px)!important}
+.dog-strip{gap:clamp(18px,3vw,42px)}
+.dog-strip .tile{min-width:0}
+.detail-grid{
+  height:59vh!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-template-rows:repeat(3,minmax(0,1fr))!important;gap:12px 22px!important;
+}
+.detail-grid .media-card .photo{height:calc(100% - 24px)!important}
+.detail-grid .media-card .photo img,.detail-grid .media-card .photo video{object-fit:contain!important}
+.monkey-groups{height:55vh;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.monkey-group{min-height:0;display:flex;flex-direction:column;gap:7px}
+.group-label{font:10px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#65745d}
+.group-label span{display:inline-grid;place-items:center;width:22px;height:22px;border:1px solid #87947a;border-radius:50%;margin-right:7px}
+.monkey-row{display:flex;justify-content:center;align-items:stretch;gap:clamp(12px,2vw,26px);height:22vh}
+.monkey-video{height:100%;width:min(23%,210px);min-width:0;position:relative;overflow:hidden;background:#29342d;box-shadow:0 12px 28px #51463220;border-radius:2px}
+.monkey-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain!important}
+.zoo-group .monkey-row{height:19vh}
+.zoo-group .monkey-video{width:min(27%,245px)}
+.page.is-active .monkey-video{animation:stickerLand .9s cubic-bezier(.16,.84,.24,1) both}
+.page.is-active .monkey-video:nth-child(2){animation-delay:.12s}
+.page.is-active .monkey-video:nth-child(3){animation-delay:.24s}
+.page.is-active .zoo-group .monkey-video:nth-child(1){animation-delay:.36s}
+.page.is-active .zoo-group .monkey-video:nth-child(2){animation-delay:.48s}
+@keyframes stickerLand{
+  0%{opacity:0;transform:translate(65px,-24px) rotate(7deg) scale(.72)}
+  68%{opacity:1;transform:translate(-5px,2px) rotate(-1.5deg) scale(1.035)}
+  100%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}
+}
+.page.is-active .media-card,.page.is-active .tile,.page.is-active .whale-photo,.page.is-active .species-card{
+  animation:stickerLand 1s cubic-bezier(.16,.84,.24,1) both!important;
+}
+.page.is-active .media-card .photo img,.page.is-active .tile .photo img{
+  animation:colourReveal 1.35s ease-out both!important;
+}
+@keyframes colourReveal{
+  0%{clip-path:inset(0 100% 0 0);filter:grayscale(1) saturate(.2)}
+  100%{clip-path:inset(0 0 0 0);filter:grayscale(0) saturate(1)}
+}
+.page.is-active .scrap-note,.page.is-active .stamp,.page.is-active .group-label{
+  animation:noteWrite .8s ease-out both;
+}
+@keyframes noteWrite{from{opacity:0;clip-path:inset(0 100% 0 0);transform:translateX(-10px)}to{opacity:1;clip-path:inset(0 0 0 0);transform:translateX(0)}}
+@media(max-width:760px){
+  .detail-grid{height:52vh!important;gap:7px 10px!important}
+  .monkey-groups{height:48vh;gap:8px}
+  .monkey-row{height:19vh;gap:8px}
+  .monkey-video{width:30%}
+  .zoo-group .monkey-row{height:17vh}
+  .zoo-group .monkey-video{width:34%}
+  .tile .caption,.media-card .caption{font-size:7px!important}
+}
 </style>
 </head>
 <body>
@@ -818,12 +894,16 @@ html,body{background:#e8d9b8}
 <div class="media-card "><div class="photo"><video src="images/rencontre-coatis-04.mp4" autoplay muted loop playsinline preload="metadata"></video></div><div class="caption">SUR LE VIF · 03</div></div>
 </div></div></section>
 
-<section class="page" aria-label="Les singes"><div class="page-inner"><div class="heading-row"><div><div class="eyebrow reveal">05 · Deux environnements</div><h2 class="reveal delay1">Les singes,<br>en liberté ou au zoo.</h2></div><p class="lead reveal delay2">J'en ai observé dans différents contextes. Et cela change beaucoup la manière de les regarder.</p></div><div class="handwrite-note" aria-hidden="true">Iguaçu</div><div class="clip-grid reveal">
-<div class="media-card "><div class="photo"><video src="images/rencontre-singes-iguacu-01.mp4" autoplay muted loop playsinline preload="metadata"></video></div><div class="caption">IGUAÇU · 01 · EN LIBERTÉ</div></div>
-<div class="media-card "><div class="photo"><video src="images/rencontre-singes-iguacu-02.mp4" autoplay muted loop playsinline preload="metadata"></video></div><div class="caption">IGUAÇU · 02 · EN LIBERTÉ</div></div>
-<div class="media-card "><div class="photo"><video src="images/rencontre-singes-iguacu-03.mp4" autoplay muted loop playsinline preload="metadata"></video></div><div class="caption">IGUAÇU · 03 · EN LIBERTÉ</div></div>
-<div class="media-card "><div class="photo"><video src="images/zoo-singes-01.mp4" autoplay muted loop playsinline preload="metadata"></video></div><div class="caption">ZOO DE CURITIBA · 01</div></div>
-<div class="media-card "><div class="photo"><video src="images/zoo-singes-02.mp4" autoplay muted loop playsinline preload="metadata"></video></div><div class="caption">ZOO DE CURITIBA · 02</div></div>
+<section class="page" aria-label="Les singes"><div class="page-inner"><div class="heading-row"><div><div class="eyebrow reveal">05 · Deux environnements</div><h2 class="reveal delay1">Les singes,<br>en liberté ou au zoo.</h2></div><p class="lead reveal delay2">J'en ai observé dans différents contextes. Et cela change beaucoup la manière de les regarder.</p></div><div class="monkey-groups reveal">
+<div class="monkey-group"><div class="group-label"><span>01</span> Iguaçu — rencontres en liberté</div><div class="monkey-row">
+<div class="monkey-video"><video src="images/rencontre-singes-iguacu-01.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
+<div class="monkey-video"><video src="images/rencontre-singes-iguacu-02.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
+<div class="monkey-video"><video src="images/rencontre-singes-iguacu-03.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
+</div></div>
+<div class="monkey-group zoo-group"><div class="group-label"><span>02</span> Zoo de Curitiba — animaux en captivité</div><div class="monkey-row">
+<div class="monkey-video"><video src="images/zoo-singes-01.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
+<div class="monkey-video"><video src="images/zoo-singes-02.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
+</div></div>
 </div><p class="small-copy reveal delay3" style="margin-top:12px;max-width:760px">À Iguaçu, les singes évoluaient librement dans leur environnement. Au zoo de Curitiba, je les ai aussi observés dans un espace aménagé. Deux cadres très différents pour une même curiosité : prendre le temps de les regarder.</p></div></section>
 
 <section class="page" aria-label="Les petites rencontres"><div class="page-inner"><div class="heading-row"><div><div class="eyebrow reveal">06 · Ouvrir l'œil</div><h2 class="reveal delay1">Les rencontres<br>à hauteur de détail.</h2></div><p class="lead reveal delay2">Tout ne se joue pas dans les grandes rencontres. Parfois, il suffit de ralentir et de regarder autour de soi.</p></div><div class="media-grid detail-grid reveal">
@@ -843,7 +923,7 @@ html,body{background:#e8d9b8}
 
 <section class="page" aria-label="Les plumes du paon"><div class="page-inner feather-page"><div class="feather-bg reveal"><img src="images/detail-plumes-paon-01.jpeg" alt="Gros plan artistique sur les plumes du paon"></div><div class="feather-overlay reveal delay2"><div class="eyebrow">Détail · Carnet visuel</div><h2>Un fragment<br>de <em>sauvage.</em></h2><p>Parfois, il n'y a pas besoin de voir l'animal en entier. Juste une couleur, une texture, un détail qui arrête le regard.</p><div class="stamp">PAUSE SUR IMAGE</div></div><div class="sticker rust" style="right:2%;top:7%">REGARDER<br>DE PLUS PRÈS</div></div></section>
 
-<section class="page" aria-label="Les chiens"><div class="page-inner"><div class="heading-row"><div><div class="eyebrow reveal">08 · D'un lieu à l'autre</div><h2 class="reveal delay1">Toujours<br>quelque part.</h2></div><p class="lead reveal delay2">Des rues aux plages, de Curitiba à Ilha do Mel, les chiens ont été parmi les animaux que j'ai le plus souvent croisés.</p></div><div class="dog-strip"><div class="tile reveal"><div class="photo"><img src="images/rencontre-chiens-01.jpeg" alt="Chien rencontré à Ilha do Mel"></div><div class="caption">ILHA DO MEL</div></div><div class="tile reveal delay1"><div class="photo"><img src="images/rencontre-chiens-02.jpg" alt="Chien croisé en ville au Brésil"></div><div class="caption">EN VILLE</div></div><div class="tile reveal delay2"><div class="photo"><img src="images/rencontre-chiens-03.jpeg" alt="Chien rencontré à São Sebastião"></div><div class="caption">SÃO SEBASTIÃO</div></div></div><p class="small-copy reveal delay3" style="margin-top:14px;max-width:900px">Ce qui m'a marquée, c'est le nombre de chiens abandonnés que j'ai croisés. Ils étaient très nombreux, et partout : dans les grandes villes, au bord des routes, sur les plages, jusque sur de petites îles comme Ilha do Mel. Ce n'était pas une rencontre isolée, mais une réalité que je retrouvais à chaque étape du voyage. Certains étaient seuls, d'autres étaient nourris par des habitants ou accompagnés. Je ne connais pas leur histoire, mais cette présence massive m'a profondément marquée.</p></div></section>
+<section class="page" aria-label="Les chiens"><div class="page-inner"><div class="heading-row"><div><div class="eyebrow reveal">08 · D'un lieu à l'autre</div><h2 class="reveal delay1">Toujours<br>quelque part.</h2></div><p class="lead reveal delay2">Des rues aux plages, de Curitiba à Ilha do Mel, les chiens ont été parmi les animaux que j'ai le plus souvent croisés.</p></div><div class="dog-strip"><div class="tile reveal"><div class="photo"><img src="images/rencontre-chiens-02.jpg" alt="Chien croisé en ville au Brésil"></div><div class="caption">ILHA DO MEL</div></div><div class="tile reveal delay1"><div class="photo"><img src="images/rencontre-chiens-01.jpeg" alt="Chien rencontré à Ilha do Mel"></div><div class="caption">EN VILLE</div></div><div class="tile reveal delay2"><div class="photo"><img src="images/rencontre-chiens-03.jpeg" alt="Chien rencontré à São Sebastião"></div><div class="caption">SÃO SEBASTIÃO</div></div></div><p class="small-copy reveal delay3" style="margin-top:14px;max-width:900px">Ce qui m'a marquée, c'est le nombre de chiens abandonnés que j'ai croisés. Ils étaient très nombreux, et partout : dans les grandes villes, au bord des routes, sur les plages, jusque sur de petites îles comme Ilha do Mel. Ce n'était pas une rencontre isolée, mais une réalité que je retrouvais à chaque étape du voyage. Certains étaient seuls, d'autres étaient nourris par des habitants ou accompagnés. Je ne connais pas leur histoire, mais cette présence massive m'a profondément marquée.</p></div></section>
 
 <section class="page" aria-label="Les baleines espérées"><div class="page-inner absence"><div class="copy"><div class="eyebrow reveal">09 · Ce que j'espérais</div><h2 class="reveal delay1">Les baleines,<br>hors champ.</h2><p class="lead reveal delay2">Je voulais aussi voir les baleines. J'avais imaginé cette rencontre comme l'un des grands moments du voyage… mais elle n'a finalement pas eu lieu.</p><p class="small-copy reveal delay3">Elles restent dans ce carnet comme une image marquante, un rendez-vous que je n'ai pas réussi à saisir cette fois-ci.</p><div class="scrap-note reveal delay3">Certaines rencontres restent à venir.</div></div><div class="whale-gallery reveal">
 <div class="whale-photo whale-one"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b4/Humpback_whale_at_the_surface_off_Arraial_do_Cabo%2C_Brazil.jpg" alt="Baleine à bosse au large d'Arraial do Cabo, Brésil"><span>BALEINE À BOSSE · ARRAIAL DO CABO · PHOTO : WILFREDOR · CC0</span></div>
