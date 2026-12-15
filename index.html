@@ -1847,6 +1847,35 @@ body:before{
     animation:none!important;filter:none!important;translate:none!important;rotate:none!important;scale:1!important;opacity:1!important
   }
 }
+
+/* CORRECTION DEFINITIVE — les photos restent en couleur, sans exception */
+.page img,.page video,
+.page img:hover,.page video:hover,
+.page.is-active img,.page.is-active video,
+.page.is-active img:hover,.page.is-active video:hover,
+.page .photo,.page .animal-visual,.page .city-image,.page .media-card,
+.page .paper-card,.page .opening-photo,.page .monkey-large,.page .dog-photo,
+.page .whale-photo,.page .species-card,.page .feather-bg,.page .end-art,
+.page .reflection-photo-slot,.page .coati-gallery .coati-horizontal{
+  filter:none!important;
+}
+.page img,.page video{
+  animation:none!important;
+  -webkit-filter:none!important;
+  filter:none!important;
+  opacity:1!important;
+  will-change:transform;
+}
+/* Les mouvements portent sur les supports, jamais sur la couleur des images */
+.page.is-active .media-card,.page.is-active .tile,.page.is-active .animal-visual,
+.page.is-active .city-image,.page.is-active .paper-card,.page.is-active .opening-photo,
+.page.is-active .monkey-large,.page.is-active .dog-photo,.page.is-active .whale-photo,
+.page.is-active .species-card,.page.is-active .feather-bg,.page.is-active .end-art,
+.page.is-active .reflection-photo-slot,.page.is-active .coati-gallery .coati-horizontal{
+  filter:none!important;
+}
+/* Les annotations fléchées automatiques sont retirées : aucune flèche posée au hasard. */
+.hand-annotation{display:none!important}
 </style>
 </head>
 <body>
@@ -1974,31 +2003,5 @@ let startX=0;book.addEventListener('touchstart',e=>startX=e.touches[0].clientX,{
 })();
 </script>
 
-<script id="handwritten-field-notes">
-(()=>{
- const notes=[
-  [1,"premières attentes","M12 40 C35 8 56 10 76 25 M66 14 L76 25 L62 28"],
-  [2,"juste au quotidien","M10 42 C28 14 48 16 72 27 M62 17 L72 27 L58 30"],
-  [3,"première rencontre","M8 42 C30 12 50 12 76 24 M65 15 L76 24 L62 28"],
-  [4,"observer sans toucher","M8 40 C28 15 50 13 74 25 M64 16 L74 25 L60 29"],
-  [5,"en liberté","M9 42 C30 13 52 13 75 24 M65 15 L75 24 L61 28"],
-  [7,"les petits détails","M10 42 C31 12 51 15 76 25 M65 16 L76 25 L62 29"],
-  [9,"prendre le temps","M9 42 C30 12 53 13 76 25 M65 16 L76 25 L62 29"],
-  [10,"une trace du voyage","M10 42 C30 12 52 14 76 25 M65 16 L76 25 L62 29"],
-  [11,"hors champ","M10 42 C30 12 53 13 76 25 M65 16 L76 25 L62 29"],
-  [13,"regarder autrement","M10 42 C30 12 53 13 76 25 M65 16 L76 25 L62 29"]
- ];
- notes.forEach(([page,label,path])=>{
-  const host=document.querySelectorAll('.page')[page]?.querySelector('.page-inner');
-  if(!host||host.querySelector('.hand-annotation'))return;
-  const note=document.createElement('div');note.className='hand-annotation';note.setAttribute('aria-hidden','true');
-  note.innerHTML='<svg viewBox="0 0 90 52" fill="none"><path d="'+path+'" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="43" r="2" stroke="currentColor" stroke-width="1.2"/></svg><span>'+label+'</span>';
-  host.appendChild(note);
- });
- // Stagger all media within each page so every photograph develops in sequence.
- document.querySelectorAll('.page').forEach(page=>{
-  page.querySelectorAll('img,video').forEach((media,i)=>media.style.setProperty('--develop-delay',(Math.min(i,8)*.075)+'s'));
- });
-})();
-</script>
+
 </body></html>
