@@ -1225,6 +1225,79 @@ html,body{background:#e8d9b8}
   .page[aria-label="Les coatis"] .coati-portrait-pair{gap:5px!important}
 }
 
+
+/* CORRECTIONS CIBLEES — galerie coatis, photos chiens, polaroid final */
+.page[aria-label="Les coatis"] .coati-gallery{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-template-rows:repeat(2,minmax(0,1fr))!important;
+  gap:clamp(12px,1.5vw,22px)!important;
+  height:58vh!important;
+  min-height:0!important;
+}
+.page[aria-label="Les coatis"] .coati-landscape-stack,
+.page[aria-label="Les coatis"] .coati-portrait-pair{
+  display:contents!important;
+}
+.page[aria-label="Les coatis"] .coati-gallery .animal-visual{
+  display:flex!important;
+  width:100%!important;height:100%!important;
+  min-width:0!important;min-height:0!important;
+  overflow:hidden!important;
+  align-items:center!important;justify-content:center!important;
+  background:transparent!important;
+}
+.page[aria-label="Les coatis"] .coati-gallery .animal-visual img,
+.page[aria-label="Les coatis"] .coati-gallery .animal-visual video{
+  display:block!important;
+  width:100%!important;height:100%!important;
+  object-fit:contain!important;
+  background:transparent!important;
+}
+.page[aria-label="Les chiens"] .dog-strip .dog-photo{
+  background:transparent!important;
+  padding:0!important;
+  border:0!important;
+  box-shadow:none!important;
+  outline:0!important;
+  overflow:hidden!important;
+}
+.page[aria-label="Les chiens"] .dog-strip .dog-photo img{
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:contain!important;background:transparent!important;
+  box-shadow:none!important;border:0!important;
+}
+.page[aria-label="Les chiens"] .dog-strip .dog-item{
+  background:transparent!important;border:0!important;box-shadow:none!important;
+}
+.page[aria-label="Fin du carnet"] .end-art{
+  height:60vh!important;
+  min-height:0!important;
+  padding:12px 12px 48px!important;
+  box-sizing:border-box!important;
+  overflow:visible!important;
+  background:#fffdf6!important;
+  border:1px solid #e8dfce!important;
+  box-shadow:0 16px 34px #493b252b,0 3px 7px #493b2518!important;
+  transform:rotate(2deg)!important;
+}
+.page[aria-label="Fin du carnet"] .end-art img{
+  display:block!important;
+  width:100%!important;height:100%!important;
+  object-fit:contain!important;
+  clip-path:none!important;
+  background:#eee7d9!important;
+  border:0!important;
+}
+@media(max-width:760px){
+ .page[aria-label="Les coatis"] .coati-gallery{
+  height:48vh!important;gap:8px!important;
+ }
+ .page[aria-label="Fin du carnet"] .end-art{
+  height:42vh!important;padding:8px 8px 34px!important;
+ }
+}
+
 </style>
 </head>
 <body>
