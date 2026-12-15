@@ -1539,6 +1539,26 @@ body:before{
     inset -18px 0 34px #69563812!important;
 }
 
+
+
+/* PAPIER VISIBLE SUR CHAQUE FEUILLE — texture appliquee directement aux pages */
+.page,.page:nth-child(even){
+  background-color:#eee2c5!important;
+  background-image:
+    radial-gradient(ellipse at 8% 8%,#fff9e9 0%,#fff9e988 16%,transparent 43%),
+    radial-gradient(ellipse at 88% 18%,#c6ad7c70 0%,transparent 34%),
+    radial-gradient(ellipse at 72% 88%,#b49a6d55 0%,transparent 39%),
+    radial-gradient(ellipse at 24% 76%,#fff8e4b8 0%,transparent 32%),
+    radial-gradient(ellipse at 48% 43%,#fffdf0a8 0%,transparent 48%),
+    linear-gradient(90deg,#8b744b30 0%,transparent 7%,transparent 93%,#8b744b24 100%),
+    linear-gradient(180deg,#927a4d25 0%,transparent 10%,transparent 90%,#927a4d2b 100%),
+    repeating-linear-gradient(103deg,#806b4510 0px,#806b4500 1px,transparent 8px,#fff9e91c 9px,transparent 15px),
+    radial-gradient(#806b4538 .55px,transparent .95px)!important;
+  background-size:auto,auto,auto,auto,auto,auto,auto,29px 29px,4px 4px!important;
+  background-blend-mode:normal!important;
+}
+.page:before{display:none!important}
+
 </style>
 </head>
 <body>
