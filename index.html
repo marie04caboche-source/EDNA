@@ -1876,6 +1876,66 @@ body:before{
 }
 /* Les annotations fléchées automatiques sont retirées : aucune flèche posée au hasard. */
 .hand-annotation{display:none!important}
+
+/* CORRECTION DEFINITIVE : toutes les photos restent en couleur */
+.page img,.page video,
+.page.is-active img,.page.is-active video,
+.page img:hover,.page video:hover{
+  filter:none!important;
+  -webkit-filter:none!important;
+}
+.page.is-active img,.page.is-active video{
+  animation:none!important;
+  opacity:1!important;
+}
+/* Suppression des annotations et flèches ajoutées automatiquement */
+.hand-annotation,.field-note-arrow,.handwritten-arrow,.field-note-mark{
+  display:none!important;
+}
+/* Page 3 : la première photo se révèle comme coloriée au feutre */
+.page[aria-label="La faune en ville"] .city-gallery .city-image:first-child{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+}
+.page[aria-label="La faune en ville"] .city-gallery .city-image:first-child img{
+  clip-path:inset(0 100% 0 0);
+  animation:markerPhotoReveal 2.8s cubic-bezier(.42,0,.2,1) .45s forwards!important;
+  filter:none!important;
+  -webkit-filter:none!important;
+  opacity:1!important;
+}
+.page[aria-label="La faune en ville"] .city-gallery .city-image:first-child:after{
+  content:"";
+  position:absolute;
+  z-index:3;
+  top:-5%;
+  bottom:-5%;
+  left:0;
+  width:13px;
+  border-radius:60% 45% 52% 48%;
+  background:linear-gradient(90deg,#b6a16c 0%,#e6d4a0 38%,#fff0bd 62%,#9b8758 100%);
+  box-shadow:0 0 7px #8e754a55,0 0 2px #fff8d8 inset;
+  transform:translateX(-20px) rotate(2deg);
+  opacity:0;
+  animation:markerPenSweep 2.8s cubic-bezier(.42,0,.2,1) .45s forwards!important;
+  pointer-events:none;
+}
+@keyframes markerPhotoReveal{
+  0%{clip-path:inset(0 100% 0 0)}
+  100%{clip-path:inset(0 0 0 0)}
+}
+@keyframes markerPenSweep{
+  0%{left:0;opacity:0;transform:translateX(-20px) rotate(2deg)}
+  5%{opacity:1}
+  96%{opacity:1}
+  100%{left:100%;opacity:0;transform:translateX(0) rotate(-1deg)}
+}
+@media(prefers-reduced-motion:reduce){
+ .page[aria-label="La faune en ville"] .city-gallery .city-image:first-child img,
+ .page[aria-label="La faune en ville"] .city-gallery .city-image:first-child:after{animation:none!important;clip-path:none!important;opacity:1!important}
+}
+
 </style>
 </head>
 <body>
