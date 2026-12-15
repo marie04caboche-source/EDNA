@@ -1667,36 +1667,16 @@ body:before{
 
 
 
-/* AJUSTEMENT : uniquement quelques images glissent depuis la droite.
-   Suppression des effets noir et blanc et des animations généralisées. */
-.page.is-active .photo img,
-.page.is-active .animal-visual img,
-.page.is-active .city-image img,
-.page.is-active .opening-photo img,
-.page.is-active .monkey-large video,
-.page.is-active .dog-photo img,
-.page.is-active .feather-bg img,
-.page.is-active .end-art img,
-.page.is-active .whale-photo img,
-.page.is-active .species-card img{
-  animation:none!important;
-  filter:none!important;
+/* MISE EN MOUVEMENT — carnet vivant, sans filtre noir et blanc */
+.page.is-active .page-inner{
+  animation:pageArrive .72s cubic-bezier(.2,.72,.22,1) both;
 }
-.page.is-active .animal-visual,
-.page.is-active .city-image,
-.page.is-active .opening-photo,
-.page.is-active .monkey-large,
-.page.is-active .dog-photo,
-.page.is-active .whale-photo,
-.page.is-active .species-card,
-.page.is-active .feather-bg,
-.page.is-active .end-art,
-.page.is-active .reflection-photo-slot,
-.page.is-active .cover-art .paper-card,
-.page.is-active .travel-sticker{
-  animation:none!important;
+@keyframes pageArrive{
+  from{opacity:.82;translate:22px 0}
+  to{opacity:1;translate:0 0}
 }
-/* Sélection volontaire : un seul élément ou quelques éléments par page */
+
+/* Quelques images entrent avec des trajectoires différentes */
 .page.is-active .city-gallery .city-image:nth-child(2),
 .page.is-active .capybara-gallery .animal-visual:nth-child(3),
 .page.is-active .coati-gallery .coati-horizontal,
@@ -1704,17 +1684,106 @@ body:before{
 .page.is-active .detail-gallery .animal-visual:nth-child(4),
 .page.is-active .dog-strip .dog-item:nth-child(2) .dog-photo,
 .page.is-active .zoo-grid .media-card:nth-child(2){
-  animation:slideInFromRight .95s cubic-bezier(.2,.75,.25,1) both!important;
+  animation:photoFromRight 1.05s cubic-bezier(.16,.78,.22,1) both!important;
 }
-.page.is-active .coati-gallery .coati-horizontal{animation-delay:.18s!important}
-.page.is-active .monkey-iguacu-gallery .monkey-large:nth-child(2){animation-delay:.16s!important}
-.page.is-active .detail-gallery .animal-visual:nth-child(4){animation-delay:.2s!important}
-@keyframes slideInFromRight{
-  from{opacity:0;translate:110px 0}
-  78%{opacity:1;translate:-7px 0}
-  to{opacity:1;translate:0 0}
+.page.is-active .opening-photo,
+.page.is-active .whale-gallery .whale-photo:nth-child(2),
+.page.is-active .species-gallery .species-card:nth-child(1){
+  animation:photoFromLeft 1.05s cubic-bezier(.16,.78,.22,1) both!important;
+}
+.page.is-active .capybara-gallery .animal-visual:nth-child(2),
+.page.is-active .dog-strip .dog-item:nth-child(3) .dog-photo,
+.page.is-active .zoo-grid .media-card:nth-child(1){
+  animation:photoRise 1s cubic-bezier(.16,.78,.22,1) both!important;
+}
+.page.is-active .coati-gallery .coati-horizontal{animation-delay:.16s!important}
+.page.is-active .monkey-iguacu-gallery .monkey-large:nth-child(2){animation-delay:.22s!important}
+.page.is-active .detail-gallery .animal-visual:nth-child(4){animation-delay:.28s!important}
+.page.is-active .dog-strip .dog-item:nth-child(2) .dog-photo{animation-delay:.14s!important}
+@keyframes photoFromRight{
+  0%{opacity:0;translate:95px 0;rotate:2deg;clip-path:inset(0 0 0 100%)}
+  72%{opacity:1;translate:-6px 0;rotate:-.5deg;clip-path:inset(0)}
+  100%{opacity:1;translate:0 0;rotate:0deg;clip-path:inset(0)}
+}
+@keyframes photoFromLeft{
+  0%{opacity:0;translate:-90px 0;rotate:-2deg;clip-path:inset(0 100% 0 0)}
+  72%{opacity:1;translate:6px 0;rotate:.5deg;clip-path:inset(0)}
+  100%{opacity:1;translate:0 0;rotate:0deg;clip-path:inset(0)}
+}
+@keyframes photoRise{
+  0%{opacity:0;translate:0 58px;scale:.96;clip-path:inset(100% 0 0 0)}
+  75%{opacity:1;translate:0 -5px;scale:1.01;clip-path:inset(0)}
+  100%{opacity:1;translate:0 0;scale:1;clip-path:inset(0)}
 }
 
+/* Les stickers se posent sur le papier, puis vivent très légèrement */
+.page.is-active .travel-sticker{
+  animation:stickerPaste .78s cubic-bezier(.16,.82,.22,1) both,
+            stickerSway 5.5s ease-in-out 1s infinite alternate!important;
+}
+.page.is-active .travel-sticker:nth-of-type(2n){animation-delay:.08s,1.08s!important}
+.page.is-active .travel-sticker:nth-of-type(3n){animation-delay:.18s,1.18s!important}
+@keyframes stickerPaste{
+  0%{opacity:0;translate:0 -34px;rotate:12deg;scale:1.22}
+  68%{opacity:1;translate:0 4px;rotate:-3deg;scale:.96}
+  86%{translate:0 -2px;rotate:1deg;scale:1.03}
+  100%{opacity:1;translate:0 0;rotate:0deg;scale:1}
+}
+@keyframes stickerSway{
+  from{translate:0 0;rotate:-1deg}
+  to{translate:0 -4px;rotate:1deg}
+}
+
+/* Les notes et légendes arrivent après les images */
+.page.is-active .scrap-note,
+.page.is-active .caption,
+.page.is-active .field-hand,
+.page.is-active .stamp{
+  animation:inkAppear .8s .38s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes inkAppear{
+  from{opacity:0;translate:0 10px;filter:blur(2px)}
+  to{opacity:1;translate:0 0;filter:blur(0)}
+}
+
+/* Un léger mouvement au survol, sans recadrer ni déformer les photos */
+.photo img,.animal-visual img,.animal-visual video,.city-image img,
+.dog-photo img,.media-card img,.whale-photo img,.species-card img,
+.end-art img{
+  transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .65s ease;
+}
+@media(hover:hover){
+  .photo:hover img,.animal-visual:hover img,.city-image:hover img,
+  .dog-photo:hover img,.media-card:hover img,.whale-photo:hover img,
+  .species-card:hover img{
+    transform:scale(1.035);
+  }
+}
+
+/* Respect des préférences d'accessibilité */
+@media(prefers-reduced-motion:reduce){
+  .page.is-active .page-inner,
+  .page.is-active .travel-sticker,
+  .page.is-active .scrap-note,
+  .page.is-active .caption,
+  .page.is-active .field-hand,
+  .page.is-active .stamp,
+  .page.is-active .city-gallery .city-image:nth-child(2),
+  .page.is-active .capybara-gallery .animal-visual:nth-child(2),
+  .page.is-active .capybara-gallery .animal-visual:nth-child(3),
+  .page.is-active .coati-gallery .coati-horizontal,
+  .page.is-active .monkey-iguacu-gallery .monkey-large:nth-child(2),
+  .page.is-active .detail-gallery .animal-visual:nth-child(4),
+  .page.is-active .dog-strip .dog-item:nth-child(2) .dog-photo,
+  .page.is-active .dog-strip .dog-item:nth-child(3) .dog-photo,
+  .page.is-active .zoo-grid .media-card:nth-child(1),
+  .page.is-active .zoo-grid .media-card:nth-child(2),
+  .page.is-active .opening-photo,
+  .page.is-active .whale-gallery .whale-photo:nth-child(2),
+  .page.is-active .species-gallery .species-card:nth-child(1){
+    animation:none!important;translate:none!important;rotate:none!important;scale:1!important;filter:none!important
+  }
+}
 </style>
 </head>
 <body>
