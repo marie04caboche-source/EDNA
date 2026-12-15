@@ -1334,6 +1334,53 @@ html,body{background:#e8d9b8}
   }
 }
 
+/* POLAROID FINAL — cadre ajusté à la photo, sans déformation */
+.page[aria-label="Fin du carnet"] .end-page{
+  align-items:center!important;
+}
+.page[aria-label="Fin du carnet"] .end-art{
+  width:min(100%,440px)!important;
+  height:64vh!important;
+  min-height:0!important;
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-self:center!important;
+  padding:14px 14px 58px!important;
+  background:#fffdf8!important;
+  border:1px solid #e8dfd1!important;
+  box-shadow:2px 3px 8px #493b2518,8px 12px 26px #493b2525!important;
+  overflow:visible!important;
+  transform:rotate(1.2deg)!important;
+  position:relative!important;
+}
+.page[aria-label="Fin du carnet"] .end-art img{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  width:100%!important;
+  height:calc(100% - 58px)!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  display:block!important;
+  background:transparent!important;
+  border:0!important;
+  clip-path:none!important;
+  transform:none!important;
+}
+@media(max-width:760px){
+  .page[aria-label="Fin du carnet"] .end-art{
+    width:min(78vw,340px)!important;
+    height:40vh!important;
+    padding:9px 9px 42px!important;
+    transform:rotate(1deg)!important;
+  }
+  .page[aria-label="Fin du carnet"] .end-art img{
+    height:calc(100% - 42px)!important;
+  }
+}
+
 </style>
 </head>
 <body>
