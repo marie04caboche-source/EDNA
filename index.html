@@ -1298,6 +1298,42 @@ html,body{background:#e8d9b8}
  }
 }
 
+/* FIX DEFINITIF — les 4 médias coatis occupent chacun une cellule */
+.page[aria-label="Les coatis"] .coati-gallery{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-template-rows:repeat(2,minmax(0,1fr))!important;
+  grid-auto-flow:row!important;
+  height:58vh!important;
+  min-height:0!important;
+}
+.page[aria-label="Les coatis"] .coati-gallery .animal-visual{
+  grid-column:auto!important;
+  grid-row:auto!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:hidden!important;
+}
+.page[aria-label="Les coatis"] .coati-gallery .animal-visual img,
+.page[aria-label="Les coatis"] .coati-gallery .animal-visual video{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+}
+@media(max-width:760px){
+  .page[aria-label="Les coatis"] .coati-gallery{
+    height:48vh!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-template-rows:repeat(2,minmax(0,1fr))!important;
+  }
+}
+
 </style>
 </head>
 <body>
