@@ -1584,6 +1584,87 @@ body:before{
 .travel-sticker.star-shape svg{width:48%}
 @media(max-width:760px){.travel-sticker{width:48px;height:53px;padding:5px;font-size:6px}.travel-sticker.ticket-shape{width:76px;min-height:37px}.travel-sticker.star-shape{width:54px;height:54px}}
 
+
+
+/* ANIMATIONS FINALES — les images entrent dans le carnet, les stickers se collent */
+.page.is-active .animal-visual,
+.page.is-active .city-image,
+.page.is-active .opening-photo,
+.page.is-active .monkey-large,
+.page.is-active .dog-photo,
+.page.is-active .whale-photo,
+.page.is-active .species-card,
+.page.is-active .feather-bg,
+.page.is-active .end-art,
+.page.is-active .reflection-photo-slot,
+.page.is-active .cover-art .paper-card,
+.page.is-active .coati-gallery .animal-visual{
+  animation:photoSlideIn 1.05s cubic-bezier(.16,.78,.22,1) both;
+}
+.page.is-active .animal-visual:nth-child(2),
+.page.is-active .city-image:nth-child(2),
+.page.is-active .monkey-large:nth-child(2),
+.page.is-active .dog-item:nth-child(2) .dog-photo,
+.page.is-active .coati-gallery .animal-visual:nth-child(2){animation-delay:.14s}
+.page.is-active .animal-visual:nth-child(3),
+.page.is-active .city-image:nth-child(3),
+.page.is-active .monkey-large:nth-child(3),
+.page.is-active .dog-item:nth-child(3) .dog-photo,
+.page.is-active .coati-gallery .animal-visual:nth-child(3){animation-delay:.28s}
+.page.is-active .animal-visual:nth-child(4),
+.page.is-active .coati-gallery .animal-visual:nth-child(4){animation-delay:.42s}
+@keyframes photoSlideIn{
+  0%{opacity:0;transform:translateX(105px) rotate(1.5deg) scale(.96);filter:blur(2px)}
+  72%{opacity:1;transform:translateX(-5px) rotate(-.3deg) scale(1.005);filter:blur(0)}
+  100%{opacity:1;transform:translateX(0) rotate(0) scale(1);filter:blur(0)}
+}
+/* La couleur se révèle comme une image qui se développe */
+.page.is-active .photo img,
+.page.is-active .animal-visual img,
+.page.is-active .city-image img,
+.page.is-active .opening-photo img,
+.page.is-active .monkey-large video,
+.page.is-active .dog-photo img,
+.page.is-active .feather-bg img,
+.page.is-active .end-art img,
+.page.is-active .whale-photo img,
+.page.is-active .species-card img{
+  animation:developColor 1.45s ease-out both;
+}
+@keyframes developColor{
+  0%{filter:grayscale(1) saturate(.35) contrast(.9)}
+  55%{filter:grayscale(.35) saturate(.8)}
+  100%{filter:grayscale(0) saturate(1)}
+}
+/* Les autocollants arrivent en biais puis se plaquent sur le papier */
+.page.is-active .travel-sticker{
+  animation:stickerStick .72s cubic-bezier(.16,.9,.25,1.25) both;
+}
+@keyframes stickerStick{
+  0%{opacity:0;transform:translate(95px,-34px) rotate(24deg) scale(.35)}
+  72%{opacity:1;transform:translate(-5px,3px) rotate(calc(var(--tilt,5deg) - 4deg)) scale(1.09)}
+  88%{transform:translate(2px,-1px) rotate(calc(var(--tilt,5deg) + 2deg)) scale(.97)}
+  100%{opacity:1;transform:translate(0,0) rotate(var(--tilt,5deg)) scale(1)}
+}
+/* Le mouvement reste lisible et doux sur petits écrans */
+@media(max-width:760px){
+  .page.is-active .animal-visual,.page.is-active .city-image,
+  .page.is-active .opening-photo,.page.is-active .monkey-large,
+  .page.is-active .dog-photo,.page.is-active .whale-photo,
+  .page.is-active .species-card,.page.is-active .feather-bg,
+  .page.is-active .end-art,.page.is-active .cover-art .paper-card{
+    animation-duration:.85s;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .page.is-active .animal-visual,.page.is-active .city-image,
+  .page.is-active .opening-photo,.page.is-active .monkey-large,
+  .page.is-active .dog-photo,.page.is-active .whale-photo,
+  .page.is-active .species-card,.page.is-active .feather-bg,
+  .page.is-active .end-art,.page.is-active .travel-sticker,
+  .page.is-active .cover-art .paper-card{animation:none!important}
+}
+
 </style>
 </head>
 <body>
