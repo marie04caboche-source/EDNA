@@ -1381,6 +1381,74 @@ html,body{background:#e8d9b8}
   }
 }
 
+
+
+/* DISPOSITION FINALE COATIS — deux horizontaux empilés à gauche,
+   deux vidéos verticales côte à côte à droite */
+.page[aria-label="Les coatis"] .coati-gallery{
+  display:grid!important;
+  grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)!important;
+  grid-template-rows:minmax(0,1fr)!important;
+  gap:clamp(14px,1.8vw,26px)!important;
+  height:58vh!important;
+  min-height:0!important;
+}
+.page[aria-label="Les coatis"] .coati-landscape-stack{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:repeat(2,minmax(0,1fr))!important;
+  gap:clamp(10px,1.3vw,18px)!important;
+  min-width:0!important;
+  min-height:0!important;
+}
+.page[aria-label="Les coatis"] .coati-portrait-pair{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-template-rows:minmax(0,1fr)!important;
+  gap:clamp(8px,1vw,15px)!important;
+  min-width:0!important;
+  min-height:0!important;
+}
+.page[aria-label="Les coatis"] .coati-landscape-stack .animal-visual,
+.page[aria-label="Les coatis"] .coati-portrait-pair .animal-visual{
+  grid-column:auto!important;
+  grid-row:auto!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:hidden!important;
+  background:transparent!important;
+}
+.page[aria-label="Les coatis"] .coati-landscape-stack img,
+.page[aria-label="Les coatis"] .coati-landscape-stack video,
+.page[aria-label="Les coatis"] .coati-portrait-pair video{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  background:transparent!important;
+}
+@media(max-width:760px){
+  .page[aria-label="Les coatis"] .coati-gallery{
+    height:48vh!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    grid-template-rows:minmax(0,1fr)!important;
+    gap:8px!important;
+  }
+  .page[aria-label="Les coatis"] .coati-landscape-stack{
+    grid-template-rows:repeat(2,minmax(0,1fr))!important;
+    gap:7px!important;
+  }
+  .page[aria-label="Les coatis"] .coati-portrait-pair{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:5px!important;
+  }
+}
+
 </style>
 </head>
 <body>
